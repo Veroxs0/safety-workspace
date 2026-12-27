@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Safety Training Game</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f66bd",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .icon-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="min-h-screen flex flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 px-10 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 text-primary">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Safety Hub</h2>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="/index">Home</a>
+<a class="text-sm font-medium text-primary" href="#">Training</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Resources</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold flex items-center gap-2 hover:bg-primary/90 transition-colors">
+<span>Get Started</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8OPHphsT7JZ5EdKLW-QlKm6K8VHIJw5sMTTcaES4zlfg0zXz1MrgLVFqDEala9WsxqtY_s0j-O_nPs8PTeq6shNtGheflLgQmtJQzbODklNLGksIYujQ6wPxvU3LykXQwoP-Oda6ZcpphgmWTVc6CzXImGaKJIwixuyoCa9c8SwcX3LImsTqrgdYvbiLrlwIMI78P48wF59LvVDVr2HGp01BE9Rp-JJR6imWO8jvOvETpa5HDrsdKLfIx9uWjgssIYwwCN8tSWQc");'></div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto">
+<h1 class="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white relative inline-block">
+                    Training
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-2/3 h-1 bg-primary rounded-full"></span>
+</h1>
+<p class="mt-6 text-lg text-slate-600 dark:text-slate-400">
+                    Choose your learning path and start your safety journey.
+                </p>
+</div>
+<div class="mt-16 lg:mt-24 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-4 items-center w-full max-w-7xl">
+<div class="group relative bg-gradient-to-br from-blue-400 to-primary p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 transform lg:-rotate-3">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white dark:bg-background-dark p-4 rounded-full icon-shadow">
+<span class="material-symbols-outlined text-blue-500 text-4xl">
+                            school
+                        </span>
+</div>
+<div class="pt-8 text-center text-white">
+<span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">Beginner to Intermediate</span>
+<h3 class="mt-4 text-2xl font-bold"><a href="COURSES/New%20folder/courses.html" class="hover:underline">Safety Courses 📚</a></h3>
+<p class="mt-1 text-sm font-medium opacity-80">Interactive Learning Modules</p>
+<p class="mt-4 text-sm leading-relaxed opacity-90">
+                            Access foundational safety lessons including PPE, fire response, and first aid. Learn at your own pace through videos and mini-quizzes.
+                        </p>
+</div>
+<a href="COURSES/New%20folder/courses.html" class="mt-6 w-full h-12 bg-slate-900/80 dark:bg-slate-900/90 text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2 group-hover:bg-slate-900 transition-all inline-flex" role="button">
+    <span>Start Journey</span>
+    <span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="group relative bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-110 transform lg:z-10 lg:scale-105">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white dark:bg-background-dark p-4 rounded-full icon-shadow">
+<span class="material-symbols-outlined text-purple-500 text-4xl">
+                            stadia_controller
+                        </span>
+</div>
+<div class="pt-8 text-center text-white">
+<span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">All Levels</span>
+<h3 class="mt-4 text-2xl font-bold">Gaming Mode 🎮</h3>
+<p class="mt-1 text-sm font-medium opacity-80">Play & Learn Missions</p>
+<p class="mt-4 text-sm leading-relaxed opacity-90">
+                            Join interactive safety missions inside the virtual factory. Complete levels, earn badges, and unlock new challenges.
+                        </p>
+</div>
+<button class="mt-6 w-full h-12 bg-slate-900/80 dark:bg-slate-900/90 text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2 group-hover:bg-slate-900 transition-all">
+<span>Start Journey</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+<div class="group relative bg-gradient-to-br from-green-400 to-teal-600 p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 transform lg:rotate-3">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white dark:bg-background-dark p-4 rounded-full icon-shadow">
+<span class="material-symbols-outlined text-green-500 text-4xl">
+                            apartment
+                        </span>
+</div>
+<div class="pt-8 text-center text-white">
+<span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">Intermediate to Advanced</span>
+<h3 class="mt-4 text-2xl font-bold">Real-Life Scenarios 🏭</h3>
+<p class="mt-1 text-sm font-medium opacity-80">Practical Safety Simulations</p>
+<p class="mt-4 text-sm leading-relaxed opacity-90">
+                            Experience realistic industrial safety cases. Apply what you’ve learned to solve real-world hazards and emergencies.
+                        </p>
+</div>
+<button class="mt-6 w-full h-12 bg-slate-900/80 dark:bg-slate-900/90 text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2 group-hover:bg-slate-900 transition-all">
+<span>Start Journey</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

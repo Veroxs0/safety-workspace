@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Safety Training Game - First Aid Station</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    .icon-placeholder {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1dcd58",
+            "background-light": "#f6f8f6",
+            "background-dark": "#112116",
+            "text-light": "#111713",
+            "text-dark": "#e8f3eb",
+            "card-light": "#ffffff",
+            "card-dark": "#1a2e21",
+            "muted-light": "#64876f",
+            "muted-dark": "#94b8a1",
+            "border-light": "#e0e8e3",
+            "border-dark": "#2c4033"
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="flex flex-col min-h-screen">
+<header class="sticky top-0 z-10 bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-sm border-b border-border-light dark:border-border-dark">
+<nav class="container mx-auto px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C12.95 4 4 12.95 4 24C4 35.05 12.95 44 24 44C35.05 44 44 35.05 44 24C44 12.95 35.05 4 24 4ZM26 34H22V22H26V34ZM26 18H22V14H26V18Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold">Safety Hub </h1>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="/index">Home 🏠</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="/training">Training 🧠</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="/safety_alerts">Alerts ⚠️</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOKGzhLguENb6EIkgIByGyfnfkUxHsflMo1jS1WIAWp6QCkYspEB28qaUsmUi5BIfPEpWQNcV5PCMALkZIyDR6sHM4fJVqC16cMgdVn_e4bEl5YkatCcUykIX9jLresNTlvH_glDBEuGeQMJ7z2UO9GyEiXt83lrZhzadEu1h0MgT058vxVOlToGtEC3VqCaEZjT4ayQqGia6POE8z1XrYEdOSrUg-DFm0gjb2H45Gt4rh2SsTBSB_yV7-FHwAOJT3N5nPIyktI8YB");'></div>
+<button class="md:hidden text-text-light dark:text-text-dark">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</nav>
+</header>
+<main class="container mx-auto px-6 py-12 flex-grow">
+<div class="text-center mb-12">
+<h2 class="text-4xl md:text-5xl font-bold text-primary">First Aid Station 🏥</h2>
+<p class="mt-4 text-lg text-muted-light dark:text-muted-dark">Learn how to handle workplace injuries and emergencies.</p>
+</div>
+<section class="mb-16">
+<h3 class="text-2xl font-bold mb-6 text-center">Emergency Tools</h3>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center">
+<div class="text-5xl mb-4">👁️</div>
+<h4 class="text-lg font-bold mb-2">Eye Wash Unit</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Quick access to eye wash station for chemical splashes.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center">
+<div class="text-5xl mb-4">🩹</div>
+<h4 class="text-lg font-bold mb-2">First Aid Box</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Essential supplies for immediate care of minor injuries.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center">
+<div class="text-5xl mb-4">⚠️</div>
+<h4 class="text-lg font-bold mb-2">GHS Pictograms</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Understand hazard symbols for safe handling of materials.</p>
+</div>
+</div>
+</section>
+<section class="mb-16">
+<h3 class="text-2xl font-bold mb-6 text-center">Common Injury Procedures</h3>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md">
+<h4 class="font-bold mb-2">Minor Cuts</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Clean the wound, apply antiseptic, and cover with a bandage.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md">
+<h4 class="font-bold mb-2">Chemical Burns</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Flush affected area with water for 15-20 minutes, seek medical help.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md">
+<h4 class="font-bold mb-2">Fractures</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Immobilize the injured area, support it, and seek immediate medical attention.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md">
+<h4 class="font-bold mb-2">Blisters</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Do not pop the blister, cover it with a bandage, and avoid pressure.</p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-md">
+<h4 class="font-bold mb-2">Sprains/Strains</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Rest, ice, compress, and elevate the injured area to reduce swelling.</p>
+</div>
+</div>
+</section>
+<section class="mb-16 bg-primary/10 dark:bg-primary/20 p-8 rounded-xl">
+<h3 class="text-2xl font-bold mb-6 text-center text-primary">💡 Safety Tips</h3>
+<ul class="space-y-4 text-center md:text-left">
+<li class="flex items-start md:items-center gap-4">
+<span class="text-primary text-2xl">✓</span>
+<div>
+<h4 class="font-bold">Stay calm before acting.</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Assess the situation and ensure your safety before providing aid.</p>
+</div>
+</li>
+<li class="flex items-start md:items-center gap-4">
+<span class="text-primary text-2xl">✓</span>
+<div>
+<h4 class="font-bold">Use personal protective equipment.</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Wear gloves and other necessary gear to prevent contamination.</p>
+</div>
+</li>
+<li class="flex items-start md:items-center gap-4">
+<span class="text-primary text-2xl">✓</span>
+<div>
+<h4 class="font-bold">Know your limits.</h4>
+<p class="text-sm text-muted-light dark:text-muted-dark">Only provide aid within your training and call for professional help if needed.</p>
+</div>
+</li>
+</ul>
+</section>
+<div class="text-center">
+<button class="bg-primary text-white font-bold py-4 px-10 rounded-xl text-lg hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-primary/40">
+          🛺 Start First Aid Simulation
+        </button>
+</div>
+</main>
+</div>
+</body></html>

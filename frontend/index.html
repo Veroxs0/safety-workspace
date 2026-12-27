@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Workspace — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<div class="admin-layout">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🦺</div>
+      <div class="logo-text">
+        Safety Workspace
+        <span>Admin Panel</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Overview</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="users">
+          <span class="nav-icon">👥</span> Users
+        </div>
+        <div class="nav-item" data-page="managers">
+          <span class="nav-icon">👔</span> Managers
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Organization</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="departments">
+          <span class="nav-icon">🏢</span> Departments
+        </div>
+        <div class="nav-item" data-page="jobs">
+          <span class="nav-icon">💼</span> Jobs
+        </div>
+        <div class="nav-item" data-page="roles">
+          <span class="nav-icon">🔖</span> Roles
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Learning</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="courses">
+          <span class="nav-icon">📚</span> Courses
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Insights</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="analytics">
+          <span class="nav-icon">📡</span> Analytics
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-profile">
+        <div class="avatar">A</div>
+        <div class="admin-info">
+          <div class="admin-name">Administrator</div>
+          <div class="admin-role">SUPER ADMIN</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-breadcrumb">Admin / <span id="breadcrumb-page">Dashboard</span></div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="topbar-btn" title="Notifications">🔔</button>
+      <button class="topbar-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme">☀️</button>
+      <button class="topbar-btn" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  
+  <main class="main-content">
+
+    
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Welcome back, Admin 👋</div>
+          <div class="page-subtitle">Safety Workspace overview</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card orange" onclick="showPage('users')" style="cursor:pointer;">
+          <div class="stat-icon">🧑‍🔧</div>
+          <div class="stat-value" id="stat-users">—</div>
+          <div class="stat-label">Workers</div>
+        </div>
+        <div class="stat-card orange" onclick="showPage('managers')" style="cursor:pointer;">
+          <div class="stat-icon">🧑‍💼</div>
+          <div class="stat-value" id="stat-managers">—</div>
+          <div class="stat-label">Managers</div>
+        </div>
+        <div class="stat-card green" onclick="showPage('departments')" style="cursor:pointer;">
+          <div class="stat-icon">🏗️</div>
+          <div class="stat-value" id="stat-depts">—</div>
+          <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat-card blue" onclick="showPage('jobs')" style="cursor:pointer;">
+          <div class="stat-icon">🪪</div>
+          <div class="stat-value" id="stat-jobs">—</div>
+          <div class="stat-label">Job Titles</div>
+        </div>
+        <div class="stat-card blue" onclick="showPage('roles')" style="cursor:pointer;">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-value" id="stat-roles">—</div>
+          <div class="stat-label">Roles</div>
+        </div>
+        <div class="stat-card yellow" onclick="showPage('courses')" style="cursor:pointer;">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-value" id="stat-courses">—</div>
+          <div class="stat-label">Safety Courses</div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-analytics">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Course Analytics</div>
+          <div class="page-subtitle">Worker productivity & safety course completion rates</div>
+        </div>
+        <button class="btn btn-outline" onclick="refreshAnalytics()">↺ Refresh</button>
+      </div>
+
+      
+      <div class="analytics-filters" id="analytics-filters">
+        <div class="filter-group">
+          <label>Department</label>
+          <select id="filter-department" onchange="applyAnalyticsFilter()">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Job</label>
+          <select id="filter-job" onchange="applyAnalyticsFilter()">
+            <option value="">All Jobs</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>View Mode</label>
+          <select id="filter-view" onchange="applyAnalyticsFilter()">
+            <option value="productivity">Productivity per Worker</option>
+            <option value="completion">Course Completion Rate</option>
+          </select>
+        </div>
+      </div>
+
+      
+      <div class="analytics-grid">
+
+        
+        <div class="analytics-card analytics-card-lg">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title">
+              <span class="card-icon">📡</span>
+              <span id="radar-title">Worker Productivity Radar</span>
+            </div>
+            <div class="analytics-badge" id="radar-badge">LIVE</div>
+          </div>
+          <div class="radar-wrap">
+            <canvas id="radarCanvas" width="400" height="400"></canvas>
+          </div>
+          <div class="radar-legend" id="radar-legend"></div>
+        </div>
+
+        
+        <div class="analytics-right-col">
+
+          
+          <div class="analytics-card">
+            <div class="analytics-card-header">
+              <div class="analytics-card-title">
+                <span class="card-icon">🎯</span>
+                Completion Breakdown
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donutCanvas" width="200" height="200"></canvas>
+              <div class="donut-center">
+                <div class="donut-pct" id="donut-pct">0%</div>
+                <div class="donut-label">Complete</div>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+
+          
+          <div class="analytics-card">
+            <div class="analytics-card-header">
+              <div class="analytics-card-title"><span class="card-icon">📊</span> Summary</div>
+            </div>
+            <div class="summary-stats" id="summary-stats">
+              <div class="summary-row">
+                <span class="summary-label">Workers Tracked</span>
+                <span class="summary-val" id="sum-workers">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Courses Available</span>
+                <span class="summary-val" id="sum-courses">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Fully Completed</span>
+                <span class="summary-val green" id="sum-complete">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">In Progress</span>
+                <span class="summary-val yellow" id="sum-progress">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Not Started</span>
+                <span class="summary-val muted" id="sum-notstarted">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Avg. Completion</span>
+                <span class="summary-val" id="sum-avg">—</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      
+      <div class="table-wrapper" style="margin-top:20px;">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">Worker Breakdown</div>
+            <div class="table-count" id="analytics-worker-count">0</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>Worker</th><th>Department</th><th>Job</th>
+            <th>Courses Done</th><th>In Progress</th><th>Not Started</th><th>Productivity</th>
+          </tr></thead>
+          <tbody id="analytics-tbody">
+            <tr><td colspan="7"><div class="empty-state"><div class="loading-spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-users">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Users</div>
+          <div class="page-subtitle">Manage all workspace users</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddUser()">+ Add User</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Users</div>
+            <div class="table-count" id="users-count">0</div>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search users..." oninput="filterTable('users-search','users-tbody')" id="users-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Job</th><th>Role</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="users-tbody"><tr><td colspan="7"><div class="empty-state"><div class="loading-spinner"></div></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-managers">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Managers</div>
+          <div class="page-subtitle">Manage workspace managers</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddManager()">+ Add Manager</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Managers</div>
+            <div class="table-count" id="managers-count">0</div>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search managers..." oninput="filterTable('managers-search','managers-tbody')" id="managers-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Job</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="managers-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-departments">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Departments</div>
+          <div class="page-subtitle">Deleting a department nullifies the department on all its jobs</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddDept()">+ Add Department</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Departments</div>
+            <div class="table-count" id="departments-count">0</div>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search..." oninput="filterTable('departments-search','departments-tbody')" id="departments-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Name</th><th>Description</th><th>Jobs</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="departments-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-jobs">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Jobs</div>
+          <div class="page-subtitle">Deleting a job nullifies the job assignment on all its users</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddJob()">+ Add Job</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Jobs</div>
+            <div class="table-count" id="jobs-count">0</div>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search jobs..." oninput="filterTable('jobs-search','jobs-tbody')" id="jobs-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Title</th><th>Department</th><th>Description</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-roles">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Roles</div>
+          <div class="page-subtitle">Deleting a role nullifies the role assignment on all its users</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddRole()">+ Add Role</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Roles</div>
+            <div class="table-count" id="roles-count">0</div>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search roles..." oninput="filterTable('roles-search','roles-tbody')" id="roles-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Name</th><th>Description</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="roles-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-courses">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Courses</div>
+          <div class="page-subtitle">Manage safety training courses</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddCourse()">+ Add Course</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Courses</div>
+            <div class="table-count" id="courses-count">0</div>
+          </div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search courses..." oninput="filterTable('courses-search','courses-tbody')" id="courses-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Title</th><th>Category</th><th>Level</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="courses-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-modules">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Course Modules</div>
+          <div class="page-subtitle">Course: <strong id="modules-course-name"></strong></div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" onclick="showPage('courses')">← Back to Courses</button>
+          <button class="btn btn-primary" onclick="openAddModule()">+ Add Module</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">Modules</div>
+            <div class="table-count" id="modules-count">0</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Order</th><th>Title</th><th>Video</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="modules-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="modal-overlay" id="user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="user-modal-title">Add User</div>
+      <button class="modal-close" onclick="closeModal('user-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="user-form" onsubmit="return false;">
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="user-firstName" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="user-lastName" placeholder="Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="user-email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="user-phone" placeholder="+1 234 567 890" />
+          </div>
+          <div class="form-group">
+            <label>Job</label>
+            <select id="user-jobId"><option value="">— No Job —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="user-roleId"><option value="">— No Role —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="user-status">
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="SUSPENDED">Suspended</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('user-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveUser()">Save User</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="manager-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="manager-modal-title">Add Manager</div>
+      <button class="modal-close" onclick="closeModal('manager-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="manager-form" onsubmit="return false;">
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="manager-firstName" placeholder="Jane" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="manager-lastName" placeholder="Smith" required />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="manager-email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="manager-phone" placeholder="+1 234 567 890" />
+          </div>
+          <div class="form-group">
+            <label>Job</label>
+            <select id="manager-jobId"><option value="">— No Job —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="manager-roleId"><option value="">— No Role —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="manager-status">
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="SUSPENDED">Suspended</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('manager-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveManager()">Save Manager</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="dept-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="dept-modal-title">Add Department</div>
+      <button class="modal-close" onclick="closeModal('dept-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="dept-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Department Name *</label>
+            <input type="text" id="dept-name" placeholder="e.g. Engineering" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="dept-description" placeholder="Brief description..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('dept-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDept()">Save Department</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="job-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="job-modal-title">Add Job</div>
+      <button class="modal-close" onclick="closeModal('job-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="job-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Job Title *</label>
+            <input type="text" id="job-title" placeholder="e.g. Safety Engineer" required />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select id="job-departmentId"><option value="">— No Department —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="job-description" placeholder="Job description..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('job-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveJob()">Save Job</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="role-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="role-modal-title">Add Role</div>
+      <button class="modal-close" onclick="closeModal('role-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="role-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Role Name *</label>
+            <input type="text" id="role-name" placeholder="e.g. Safety Inspector" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="role-description" placeholder="Role description..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('role-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveRole()">Save Role</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="course-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="course-modal-title">Add Course</div>
+      <button class="modal-close" onclick="closeModal('course-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="course-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Course Title *</label>
+            <input type="text" id="course-title" placeholder="e.g. Fire Safety Fundamentals" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="course-description" placeholder="Course description..."></textarea>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label>Category</label>
+              <input type="text" id="course-category" placeholder="e.g. Fire Safety" />
+            </div>
+            <div class="form-group">
+              <label>Level</label>
+              <select id="course-level">
+                <option value="">— Select Level —</option>
+                <option value="BEGINNER">Beginner</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="course-status">
+              <option value="DRAFT">Draft</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('course-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCourse()">Save Course</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="module-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="module-modal-title">Add Module</div>
+      <button class="modal-close" onclick="closeModal('module-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="module-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Module Title *</label>
+            <input type="text" id="module-title" placeholder="e.g. Introduction to Fire Safety" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="module-description" placeholder="Module description..."></textarea>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label>Order Index</label>
+              <input type="number" id="module-orderIndex" placeholder="1" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Duration (seconds)</label>
+              <input type="number" id="module-durationSeconds" placeholder="e.g. 3600" min="0" />
+            </div>
+          </div>
+
+          
+          <div class="form-group">
+            <label>Video Source Type</label>
+            <div class="toggle-group">
+              <div class="toggle-option video-type-btn selected" id="vtype-link" onclick="selectVideoType('link')">
+                🔗 Video Link
+              </div>
+              <div class="toggle-option video-type-btn" id="vtype-upload" onclick="selectVideoType('upload')">
+                📁 Upload Video
+              </div>
+            </div>
+            <input type="hidden" id="module-video-type-value" value="link" />
+          </div>
+
+          
+          <div class="form-group" id="module-video-link-section">
+            <label>Video URL</label>
+            <input type="url" id="module-videoSource" placeholder="https://youtube.com/watch?v=... or direct video URL" />
+            <div class="form-hint">Supports YouTube, Vimeo, direct MP4 links, or any video URL</div>
+          </div>
+
+          
+          <div class="form-group" id="module-video-upload-section" style="display:none;">
+            <label>Upload Video File</label>
+            <div class="file-upload-area">
+              <input type="file" id="module-videoFile" accept="video/*" />
+              <div class="file-upload-icon">🎬</div>
+              <div class="file-upload-text">Drag & drop a video file or click to browse</div>
+              <div class="file-upload-hint">Supports MP4, AVI, MOV, MKV — Max 500MB</div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('module-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveModule()">Save Module</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal confirm-danger" style="max-width:420px;">
+    <div class="modal-header">
+      <div class="modal-title" style="color:var(--red)">⚠️ Confirm Delete</div>
+      <button class="modal-close" onclick="closeModal('confirm-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="confirm-text" id="confirm-message">Are you sure you want to delete this item?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('confirm-modal')">Cancel</button>
+      <button class="btn btn-danger" onclick="executeDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="success-overlay" id="success-overlay">
+  <div class="success-backdrop" onclick="document.getElementById('success-overlay').classList.remove('show')"></div>
+  <div class="success-card">
+    <svg class="success-check" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle class="check-bg" cx="42" cy="42" r="40"/>
+      <circle class="check-circle" cx="42" cy="42" r="40"/>
+      <polyline class="check-mark" points="22,42 36,56 62,28"/>
+    </svg>
+    <div class="success-title">Operation Successful</div>
+    <div class="success-msg" id="success-overlay-msg">Done!</div>
+    <div class="success-progress"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div id="char-widget" style="
+  position:fixed;
+  bottom:20px;right:20px;
+  z-index:500;
+  display:flex;flex-direction:column;align-items:center;
+  filter:drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  cursor:default;
+  user-select:none;
+">
+  <canvas id="char-canvas" width="140" height="180"
+    style="display:block;"
+    title="That's your Safety Admin!">
+  </canvas>
+  <div id="char-bubble" style="
+    display:none;
+    position:absolute;bottom:185px;right:0;
+    background:var(--bg-card);
+    border:1px solid var(--border-light);
+    border-radius:12px 12px 0 12px;
+    padding:8px 12px;
+    font-size:12px;font-weight:600;
+    color:var(--text-primary);
+    white-space:nowrap;
+    box-shadow:var(--shadow);
+    max-width:180px;
+  ">👋 Hi! I'm watching you!</div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

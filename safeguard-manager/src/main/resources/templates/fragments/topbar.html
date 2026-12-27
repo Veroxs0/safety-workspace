@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="topbar" class="topbar">
+    <div class="topbar-left">
+        <div class="topbar-title" th:text="${lang=='ar'}?'لوحة إدارة السلامة المهنية':'Workplace Safety Manager'"></div>
+        <div class="topbar-sub" th:text="${lang=='ar'}?'تتبع تقدم الموظفين في الدورات والألعاب التدريبية':'Track employee progress across safety courses and training games'"></div>
+    </div>
+    <div class="topbar-actions">
+        <button id="theme-btn" class="toggle-btn" onclick="toggleTheme()"
+                th:text="${theme=='dark'}?'☀ Light':'🌙 Dark'"></button>
+        <button class="toggle-btn" onclick="toggleLang()"
+                th:text="${lang=='ar'}?'English 🌐':'العربية 🌐'"></button>
+    </div>
+</header>
+</body>
+</html>

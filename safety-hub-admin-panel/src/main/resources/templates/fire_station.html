@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ef4444",
+                        "secondary": "#f97316",
+                        "background": "#ffffff",
+                        "foreground": "#111827",
+                        "card": "#f8f9fa",
+                        "card-foreground": "#111827",
+                        "muted": "#f8f9fa",
+                        "muted-foreground": "#6b7280",
+                        "accent": "#ef4444",
+                        "accent-foreground": "#ffffff",
+                        "destructive": "#ef4444",
+                        "destructive-foreground": "#ffffff",
+                        "ring": "#ef4444"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-display text-foreground">
+<div class="flex flex-col min-h-screen">
+<header class="bg-background/80 backdrop-blur-sm sticky top-0 z-50">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">local_fire_department</span>
+<h1 class="text-2xl font-bold text-foreground">Safety Hub</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-muted-foreground hover:text-primary transition-colors" href="/index">Home</a>
+<a class="text-muted-foreground hover:text-primary transition-colors" href="/training">Training</a>
+<a class="text-primary font-semibold" href="/fire_station">Fire Station</a>
+<a class="text-muted-foreground hover:text-primary transition-colors" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="relative">
+<span class="material-symbols-outlined text-muted-foreground hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjF-cAJMxdOySUcDKKhV-gqRfKCHdJP8eIdcaZtJWrAhqYHv7kfRKihtPdRkSx72Xm16fJ9KAuMWBBl7y73CBBvjsnTm82zZtP-bhi1MMnAJJAwlVqYJqkDzr1RmmpMDMbenk9_qJtq-6yuOtGKkK8X-cDZe3X2TotDsUk1j7mo3GWhsTAfQgdcNfosPYYF9yuLws5kWMCy4mckjj4dXibug6aNwcLKUSg5PARR_TTBPnK7-hntpfQySsW6aamqDLMxZwooPH8Jew');"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-4xl font-bold tracking-tight text-foreground">Fire Station</h2>
+<button class="flex items-center gap-2 bg-primary text-accent-foreground px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-primary/50 hover:bg-primary/90 transition-all duration-300 transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined">report</span>
+                    Report Fire
+                </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-8">
+<div class="bg-card p-6 rounded-lg shadow-sm border border-primary/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">gpp_good</span>
+</div>
+<h3 class="text-2xl font-bold text-card-foreground">Fire Safety Guidelines</h3>
+</div>
+<ol class="space-y-4 text-muted-foreground">
+<li class="flex items-start gap-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-lg">1</span>
+<p class="flex-1"><span class="font-semibold text-card-foreground">Know Your Exits:</span> Always be aware of at least two escape routes and emergency exits from any room or building. <span class="text-2xl ml-2">🚪</span></p>
+</li>
+<li class="flex items-start gap-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-lg">2</span>
+<p class="flex-1"><span class="font-semibold text-card-foreground">Electrical Safety:</span> Turn off non-essential electrical appliances to prevent them from causing or fueling a fire. <span class="text-2xl ml-2">⚡</span></p>
+</li>
+<li class="flex items-start gap-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-lg">3</span>
+<p class="flex-1"><span class="font-semibold text-card-foreground">Evacuate & Alert:</span> In case of fire, evacuate immediately. Do not stop to collect belongings. Once safe, call emergency services. <span class="text-2xl ml-2">🔥</span></p>
+</li>
+</ol>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-foreground mb-4">Equipment Available</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="bg-card p-4 rounded-lg shadow-sm text-center group hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-secondary">
+<div class="text-5xl mb-2 text-secondary">🧯</div>
+<h4 class="font-bold text-card-foreground">Fire Extinguisher</h4>
+<p class="text-sm text-muted-foreground mt-1">For small, contained fires.</p>
+</div>
+<div class="bg-card p-4 rounded-lg shadow-sm text-center group hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-secondary">
+<div class="text-5xl mb-2 text-secondary">🚿</div>
+<h4 class="font-bold text-card-foreground">Fire Hose</h4>
+<p class="text-sm text-muted-foreground mt-1">High-pressure water source.</p>
+</div>
+<div class="bg-card p-4 rounded-lg shadow-sm text-center group hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-secondary">
+<div class="text-5xl mb-2 text-secondary">🔔</div>
+<h4 class="font-bold text-card-foreground">Alarm System</h4>
+<p class="text-sm text-muted-foreground mt-1">Alerts occupants of danger.</p>
+</div>
+<div class="bg-card p-4 rounded-lg shadow-sm text-center group hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-secondary">
+<div class="text-5xl mb-2 text-secondary">🧵</div>
+<h4 class="font-bold text-card-foreground">Fire Blanket</h4>
+<p class="text-sm text-muted-foreground mt-1">Smothers small fires.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1 space-y-8">
+<div class="bg-card p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary text-3xl">event</span>
+</div>
+<h3 class="text-2xl font-bold text-card-foreground">Fire Drill Schedule</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="text-center bg-background rounded-lg p-2 w-20">
+<p class="text-sm text-primary font-bold">AUG</p>
+<p class="text-2xl font-black text-foreground">15</p>
+</div>
+<div>
+<p class="font-semibold text-card-foreground">Main Building Drill</p>
+<p class="text-sm text-muted-foreground"><span class="text-secondary font-semibold">10:00 AM</span> - Mandatory for all staff</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-center bg-background rounded-lg p-2 w-20">
+<p class="text-sm text-primary font-bold">SEP</p>
+<p class="text-2xl font-black text-foreground">20</p>
+</div>
+<div>
+<p class="font-semibold text-card-foreground">Warehouse Drill</p>
+<p class="text-sm text-muted-foreground"><span class="text-secondary font-semibold">2:00 PM</span> - For warehouse personnel</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-center bg-background rounded-lg p-2 w-20">
+<p class="text-sm text-primary font-bold">OCT</p>
+<p class="text-2xl font-black text-foreground">25</p>
+</div>
+<div>
+<p class="font-semibold text-card-foreground">Office Area Drill</p>
+<p class="text-sm text-muted-foreground"><span class="text-secondary font-semibold">11:00 AM</span> - For office staff</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-card p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">quiz</span>
+</div>
+<h3 class="text-2xl font-bold text-card-foreground">Knowledge Check</h3>
+</div>
+<p class="text-card-foreground mb-4">If there’s a fire on the 5th floor, what should you do first?</p>
+<div class="space-y-3">
+<button class="w-full text-left p-3 rounded-lg bg-background hover:bg-primary/10 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500">A. Take the stairs</button>
+<button class="w-full text-left p-3 rounded-lg bg-background hover:bg-primary/10 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500">B. Use the elevator</button>
+<button class="w-full text-left p-3 rounded-lg bg-background hover:bg-primary/10 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500">C. Stay in place and wait for help</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

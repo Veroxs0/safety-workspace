@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Manager Control - Safety Hub</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Space+Grotesk%3Awght%40400%3B500%3B700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f9c806",
+              "background-light": "#f8f8f5",
+              "background-dark": "#231f0f",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="min-h-screen p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-background-dark dark:text-background-light mb-2">Manager Control Panel</h1>
+            <p class="text-background-dark/60 dark:text-background-light/60">Manage employees, accounts, and user information</p>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div th:if="${successMessage}" class="mb-6 p-4 bg-green-100 dark:bg-green-900/30 border border-green-400 text-green-700 dark:text-green-300 rounded-lg">
+            <span th:text="${successMessage}"></span>
+        </div>
+        <div th:if="${errorMessage}" class="mb-6 p-4 bg-red-100 dark:bg-red-900/30 border border-red-400 text-red-700 dark:text-red-300 rounded-lg">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <!-- Register New Employee Section -->
+        <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 mb-8 shadow-lg">
+            <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Register New Employee</h2>
+            <form action="/manager/register" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Username</label>
+                    <input type="text" name="username" th:value="${registerUsername ?: ''}" required 
+                           th:class="${usernameError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark text-background-dark dark:text-background-light' : 'w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light'}" 
+                           placeholder="Enter username"/>
+                    <p th:if="${usernameError}" class="text-red-500 text-xs mt-1" th:text="${usernameError}"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Phone Number</label>
+                    <input type="tel" name="phoneNumber" th:value="${registerPhone ?: ''}" 
+                           class="w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light" 
+                           placeholder="Enter phone number"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Job Title</label>
+                    <select name="jobId" required 
+                            th:class="${jobIdError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark text-background-dark dark:text-background-light' : 'w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light'}">
+                        <option value="">Select job title</option>
+                        <option th:each="job : ${jobs}" th:value="${job.job_id}" 
+                                th:text="${job.job_title}"
+                                th:selected="${registerJobId != null && registerJobId == job.job_id}"></option>
+                    </select>
+                    <p th:if="${jobIdError}" class="text-red-500 text-xs mt-1" th:text="${jobIdError}"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Email</label>
+                    <input type="email" name="email" th:value="${registerEmail ?: ''}" required 
+                           th:class="${emailError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark text-background-dark dark:text-background-light' : 'w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light'}" 
+                           placeholder="Enter email"/>
+                    <p th:if="${emailError}" class="text-red-500 text-xs mt-1" th:text="${emailError}"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Password</label>
+                    <input type="password" name="password" required 
+                           th:class="${passwordError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark text-background-dark dark:text-background-light' : 'w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light'}" 
+                           placeholder="Enter password"/>
+                    <p th:if="${passwordError}" class="text-red-500 text-xs mt-1" th:text="${passwordError}"></p>
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg hover:bg-primary/90 transition-colors">Register Employee</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Users List Section -->
+        <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+            <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Employees</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-primary/20 dark:bg-primary/30">
+                        <tr>
+                            <th class="p-3 text-left text-sm font-bold text-background-dark dark:text-background-light">ID</th>
+                            <th class="p-3 text-left text-sm font-bold text-background-dark dark:text-background-light">Username</th>
+                            <th class="p-3 text-left text-sm font-bold text-background-dark dark:text-background-light">Phone Number</th>
+                            <th class="p-3 text-left text-sm font-bold text-background-dark dark:text-background-light">Job Title</th>
+                            <th class="p-3 text-left text-sm font-bold text-background-dark dark:text-background-light">Join Date</th>
+                            <th class="p-3 text-left text-sm font-bold text-background-dark dark:text-background-light">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}" class="border-b border-primary/10 dark:border-primary/20">
+                            <td class="p-3 text-background-dark/80 dark:text-background-light/80" th:text="${user.userId}"></td>
+                            <td class="p-3 font-medium text-background-dark dark:text-background-light" th:text="${user.username}"></td>
+                            <td class="p-3 text-background-dark/80 dark:text-background-light/80" th:text="${user.phoneNumber}"></td>
+                            <td class="p-3 text-background-dark/80 dark:text-background-light/80" th:text="${user.job?.job_title ?: 'N/A'}"></td>
+                            <td class="p-3 text-background-dark/80 dark:text-background-light/80" th:text="${user.joinDate}"></td>
+                            <td class="p-3">
+                                <button onclick="editUser(this)" th:data-user-id="${user.userId}" class="bg-primary text-background-dark font-bold px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors mr-2">Edit</button>
+                                <form action="/manager/delete" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+                                    <input type="hidden" name="userId" th:value="${user.userId}"/>
+                                    <button type="submit" class="bg-red-500 text-white font-bold px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(users)}">
+                            <td colspan="6" class="p-8 text-center text-background-dark/60 dark:text-background-light/60">No employees found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Edit User Modal -->
+        <div id="editModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+            <div class="bg-background-light dark:bg-background-dark rounded-lg p-6 w-full max-w-2xl m-4 shadow-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-background-dark dark:text-background-light">Edit User Information</h2>
+                    <button onclick="closeEditModal()" class="text-background-dark/60 dark:text-background-light/60 hover:text-background-dark dark:hover:text-background-light">✕</button>
+                </div>
+                <form action="/manager/update" method="POST" id="editForm">
+                    <input type="hidden" name="userId" id="editUserId"/>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Username</label>
+                            <input type="text" name="username" id="editUsername" required class="w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Phone Number</label>
+                            <input type="tel" name="phoneNumber" id="editPhoneNumber" required class="w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Job Title</label>
+                            <select name="jobId" id="editJobId" required class="w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light">
+                                <option value="">Select job title</option>
+                                <option th:each="job : ${jobs}" th:value="${job.job_id}" th:text="${job.job_title}"></option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Email</label>
+                            <input type="email" name="email" id="editEmail" required class="w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">Password (leave blank to keep current)</label>
+                            <input type="password" name="password" id="editPassword" class="w-full p-3 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light" placeholder="Enter new password"/>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-4">
+                        <button type="submit" class="flex-1 bg-primary text-background-dark font-bold py-3 rounded-lg hover:bg-primary/90 transition-colors">Update User</button>
+                        <button type="button" onclick="closeEditModal()" class="flex-1 bg-background-dark/20 dark:bg-background-light/20 text-background-dark dark:text-background-light font-bold py-3 rounded-lg hover:bg-background-dark/30 dark:hover:bg-background-light/30 transition-colors">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function editUser(button) {
+    const userId = button.getAttribute('data-user-id');
+    
+    // Fetch user data
+    fetch('/manager/user/' + userId)
+        .then(response => response.json())
+        .then(data => {
+            if (data) {
+                document.getElementById('editUserId').value = data.userId;
+                document.getElementById('editUsername').value = data.username;
+                document.getElementById('editPhoneNumber').value = data.phoneNumber || '';
+                document.getElementById('editEmail').value = data.email;
+                document.getElementById('editJobId').value = data.jobId;
+                document.getElementById('editPassword').value = '';
+                document.getElementById('editModal').classList.remove('hidden');
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching user data:', error);
+            alert('Failed to load user data');
+        });
+}
+
+function closeEditModal() {
+    document.getElementById('editModal').classList.add('hidden');
+}
+
+// Close modal when clicking outside
+document.getElementById('editModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeEditModal();
+    }
+});
+</script>
+
+</body>
+</html>
+

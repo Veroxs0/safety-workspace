@@ -1,0 +1,176 @@
+.video-item {
+  padding: 15px;
+  margin: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.3s;
+}
+
+/* الفيديو المقفول */
+.video-item.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #222;
+}
+
+/* الفيديو اللي خلص */
+.video-item.done {
+  border-left: 5px solid #00ff00;
+  background: rgba(0, 255, 0, 0.05);
+}
+
+.done-badge {
+  color: #00ff00;
+  font-weight: bold;
+  font-size: 12px;
+}
+/* الحاوية الكبيرة */
+.courses-container {
+  min-height: 100vh;
+  background-color: #0b0e14; /* لون غامق زي خلفية المصنع */
+  color: #e0e0e0;
+  padding: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* الهيدر (العنوان واسم المستخدم) */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid rgba(0, 234, 255, 0.2);
+  padding-bottom: 20px;
+}
+
+.header h2 {
+  color: #00eaff; /* اللون الأزرق المنور */
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px rgba(0, 234, 255, 0.3);
+}
+
+/* التقسيمة الرئيسية (الفيديو على الشمال والقائمة على اليمين) */
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* الفيديو بياخد مساحة أكبر */
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* منطقة مشغل الفيديو */
+.video-player-section {
+  background: #151a23;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.main-video {
+  width: 100%;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* قائمة الدروس */
+.playlist {
+  background: #151a23;
+  padding: 20px;
+  border-radius: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* كل درس في القائمة */
+.video-item {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.video-item:hover:not(.locked) {
+  background: rgba(0, 234, 255, 0.1);
+  transform: translateX(-5px);
+  border-color: #00eaff;
+}
+
+/* حالة الفيديو اللي شغال دلوقتي */
+.video-item.active {
+  background: rgba(0, 234, 255, 0.2);
+  border-color: #00eaff;
+}
+
+/* حالة الفيديو المقفول */
+.video-item.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* حالة الفيديو اللي خلص */
+.video-item.done {
+  border-right: 5px solid #00ff88;
+}
+
+/* الأيقونات (قفل، صح، بلاي) */
+.status-icon {
+  font-size: 1.5rem;
+  margin-left: 15px;
+}
+
+.video-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ستايل صفحة تسجيل الدخول */
+.login-screen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #1a202c 0%, #0b0e14 100%);
+}
+
+.login-box {
+  background: #151a23;
+  padding: 50px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+  border: 1px solid rgba(0, 234, 255, 0.2);
+}
+
+.login-box input {
+  padding: 15px;
+  width: 100%;
+  margin: 20px 0;
+  border-radius: 10px;
+  border: none;
+  background: #0b0e14;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.login-box button {
+  padding: 15px 40px;
+  background: #00eaff;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  box-shadow: 0 0 20px #00eaff;
+  transform: translateY(-2px);
+}

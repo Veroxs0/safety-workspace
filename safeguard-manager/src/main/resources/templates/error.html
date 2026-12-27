@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:attr="data-theme='light'">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Error — SafeGuard</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px">
+    <div style="text-align:center;max-width:400px">
+        <div style="font-size:60px;margin-bottom:16px">⚠</div>
+        <h1 style="font-size:22px;font-weight:700;color:var(--text-primary);margin-bottom:8px"
+            th:text="${errorTitle} ?: 'Something went wrong'"></h1>
+        <p style="color:var(--text-secondary);margin-bottom:24px"
+           th:text="${errorMessage} ?: 'An unexpected error occurred.'"></p>
+        <a href="/" class="btn btn-primary">← Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

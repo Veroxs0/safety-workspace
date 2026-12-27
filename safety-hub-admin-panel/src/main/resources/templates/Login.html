@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Login - Safety Hub</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Space+Grotesk%3Awght%40400%3B500%3B700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f9c806",
+              "background-light": "#f8f8f5",
+              "background-dark": "#231f0f",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style>
+        /* Custom CSS for Login Page */
+        body {
+            background: linear-gradient(135deg, #f8f8f5 0%, #e8e8e0 100%);
+            transition: background 0.3s ease;
+        }
+        
+        body.dark {
+            background: linear-gradient(135deg, #231f0f 0%, #1a1710 100%);
+        }
+        
+        /* Login card styling with animations */
+        .login-card {
+            backdrop-filter: blur(10px);
+            background: rgba(248, 248, 245, 0.95);
+            animation: slideUp 0.5s ease-out, float 6s ease-in-out infinite;
+            animation-delay: 0s, 0.5s;
+        }
+        
+        .dark .login-card {
+            background: rgba(35, 31, 15, 0.95);
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Input field animations */
+        .input-field {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .input-field:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(249, 200, 6, 0.3);
+        }
+        
+        /* Input wrapper with underline animation */
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #f9c806, #ffd700);
+            transition: width 0.3s ease;
+        }
+        
+        .input-wrapper:focus-within::after {
+            width: 100%;
+        }
+        
+        /* Login button with ripple effect */
+        .login-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .login-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .login-button span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Glow effect for title */
+        .title-glow {
+            text-shadow: 0 0 20px rgba(249, 200, 6, 0.3);
+        }
+        
+        /* Animated background pattern */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(249, 200, 6, 0.1) 35px, rgba(249, 200, 6, 0.1) 70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Error message animation */
+        .error-message {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display relative">
+    <div class="bg-pattern"></div>
+    <div class="min-h-screen flex items-center justify-center p-4 relative z-10">
+        <div class="w-full max-w-md">
+            <!-- Login Card -->
+            <div class="login-card border border-primary/20 dark:border-primary/30 rounded-xl p-8 shadow-2xl">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl font-bold text-background-dark dark:text-background-light mb-2 title-glow">Safety Hub</h1>
+                    <p class="text-background-dark/60 dark:text-background-light/60">Sign in to your account</p>
+                </div>
+
+                <!-- Error Message -->
+                <div th:if="${error}" class="error-message mb-6 p-4 bg-red-100 dark:bg-red-900/30 border border-red-400 text-red-700 dark:text-red-300 rounded-lg text-sm">
+                    <span th:text="${error}"></span>
+                </div>
+
+                <!-- Login Form -->
+                <form action="/login" method="POST" class="space-y-6">
+                    <div class="input-wrapper">
+                        <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">
+                            Email
+                        </label>
+                        <input name="email" 
+                               class="input-field w-full h-14 p-4 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light placeholder:text-background-dark/40 dark:placeholder:text-background-light/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                               placeholder="Enter your email" 
+                               type="email"
+                               required />
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label class="block text-sm font-medium text-background-dark dark:text-background-light mb-2">
+                            Password
+                        </label>
+                        <input name="password" 
+                               class="input-field w-full h-14 p-4 rounded-lg border border-primary/20 dark:border-primary/30 bg-white dark:bg-background-dark text-background-dark dark:text-background-light placeholder:text-background-dark/40 dark:placeholder:text-background-light/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                               placeholder="Enter your password" 
+                               type="password"
+                               required />
+                    </div>
+
+                    <button type="submit" 
+                            class="login-button w-full h-14 bg-primary text-background-dark font-bold rounded-lg hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl relative">
+                        <span>Sign In</span>
+                    </button>
+                </form>
+
+                <!-- Footer -->
+                <div class="mt-8 text-center">
+                    <p class="text-sm text-background-dark/60 dark:text-background-light/60">
+                        © 2025 Safety Hub. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Control - Safety Hub</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Space+Grotesk%3Awght%40400%3B500%3B700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f9c806",
+              "background-light": "#f8f8f5",
+              "background-dark": "#231f0f",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+
+    
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button.active { background-color: rgba(249, 200, 6, 0.3); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="min-h-screen p-8" th:attr="data-active-tab=${activeTab}">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-background-dark dark:text-background-light mb-2">Admin Control Panel</h1>
+            <p class="text-background-dark/60 dark:text-background-light/60">Full system administration and management</p>
+        </div>
+
+        <div th:if="${successMessage}" class="mb-6 p-4 bg-green-100 dark:bg-green-900/30 border border-green-400 text-green-700 dark:text-green-300 rounded-lg">
+            <span th:text="${successMessage}"></span>
+        </div>
+        <div th:if="${errorMessage}" class="mb-6 p-4 bg-red-100 dark:bg-red-900/30 border border-red-400 text-red-700 dark:text-red-300 rounded-lg">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <div class="mb-6 flex flex-wrap gap-2 border-b border-primary/20 dark:border-primary/30">
+            <button onclick="showTab('managers')" class="tab-button active px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Managers</button>
+            <button onclick="showTab('employees')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Employees</button>
+            <button onclick="showTab('rules')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Rules</button>
+            <button onclick="showTab('departments')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Departments</button>
+            <button onclick="showTab('jobs')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Jobs</button>
+            <button onclick="showTab('courses')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Courses</button>
+            <button onclick="showTab('courseCategories')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Course Categories</button>
+            <button onclick="showTab('courseModules')" class="tab-button px-4 py-2 rounded-t-lg font-medium text-background-dark dark:text-background-light">Course Modules</button>
+        </div>
+
+        <div id="managers" class="tab-content active">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create Manager</h2>
+                <form action="/admin/manager/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="hidden" name="activeTab" th:value="${activeTab ?: 'managers'}"/>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Username</label>
+                        <input name="username" th:value="${createManagerUsername ?: ''}" required 
+                               th:class="${usernameError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}"/>
+                        <p th:if="${usernameError}" class="text-red-500 text-xs mt-1" th:text="${usernameError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Phone</label>
+                        <input name="phoneNumber" th:value="${createManagerPhone ?: ''}" 
+                               class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Job</label>
+                        <select name="jobId" required 
+                                th:class="${jobIdError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}">
+                            <option value="">Select job</option>
+                            <option th:each="job : ${jobs}" th:value="${job.job_id}" 
+                                    th:text="${job.job_title}"
+                                    th:selected="${createManagerJobId != null && createManagerJobId == job.job_id}"></option>
+                        </select>
+                        <p th:if="${jobIdError}" class="text-red-500 text-xs mt-1" th:text="${jobIdError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Rule</label>
+                        <select name="ruleId" required 
+                                th:class="${ruleIdError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}">
+                            <option value="">Select rule</option>
+                            <option th:each="rule : ${rules}" th:value="${rule.id}" 
+                                    th:text="${rule.position}"
+                                    th:selected="${createManagerRuleId != null && createManagerRuleId == rule.id}"></option>
+                        </select>
+                        <p th:if="${ruleIdError}" class="text-red-500 text-xs mt-1" th:text="${ruleIdError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" name="email" th:value="${createManagerEmail ?: ''}" required 
+                               th:class="${emailError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}"/>
+                        <p th:if="${emailError}" class="text-red-500 text-xs mt-1" th:text="${emailError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input type="password" name="password" required 
+                               th:class="${passwordError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}"/>
+                        <p th:if="${passwordError}" class="text-red-500 text-xs mt-1" th:text="${passwordError}"></p>
+                    </div>
+                    <div class="md:col-span-3 flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Manager</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Managers</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Username</th>
+                                <th class="p-3 text-left text-sm font-bold">Phone</th>
+                                <th class="p-3 text-left text-sm font-bold">Job</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="manager : ${managers}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${manager.userId}"></td>
+                                <td class="p-3 font-medium" th:text="${manager.username}"></td>
+                                <td class="p-3" th:text="${manager.phoneNumber ?: 'N/A'}"></td>
+                                <td class="p-3" th:text="${manager.job?.job_title ?: 'N/A'}"></td>
+                                <td class="p-3">
+                                    <button onclick="editManager(this)" th:data-user-id="${manager.userId}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/manager/delete" method="POST" class="inline" onsubmit="return confirm('Delete this manager?');">
+                                        <input type="hidden" name="userId" th:value="${manager.userId}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(managers)}">
+                                <td colspan="5" class="p-8 text-center text-background-dark/60">No managers found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="employees" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create Employee</h2>
+                <form action="/admin/employee/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="hidden" name="activeTab" th:value="${activeTab ?: 'employees'}"/>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Username</label>
+                        <input name="username" th:value="${createEmployeeUsername ?: ''}" required 
+                               th:class="${employeeUsernameError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}"/>
+                        <p th:if="${employeeUsernameError}" class="text-red-500 text-xs mt-1" th:text="${employeeUsernameError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Phone</label>
+                        <input name="phoneNumber" th:value="${createEmployeePhone ?: ''}" 
+                               class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Job</label>
+                        <select name="jobId" required 
+                                th:class="${employeeJobIdError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}">
+                            <option value="">Select job</option>
+                            <option th:each="job : ${jobs}" th:value="${job.job_id}" 
+                                    th:text="${job.job_title}"
+                                    th:selected="${createEmployeeJobId != null && createEmployeeJobId == job.job_id}"></option>
+                        </select>
+                        <p th:if="${employeeJobIdError}" class="text-red-500 text-xs mt-1" th:text="${employeeJobIdError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Rule</label>
+                        <select name="ruleId" required 
+                                th:class="${employeeRuleIdError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}">
+                            <option value="">Select rule</option>
+                            <option th:each="rule : ${rules}" th:value="${rule.id}" 
+                                    th:text="${rule.position}"
+                                    th:selected="${createEmployeeRuleId != null && createEmployeeRuleId == rule.id}"></option>
+                        </select>
+                        <p th:if="${employeeRuleIdError}" class="text-red-500 text-xs mt-1" th:text="${employeeRuleIdError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" name="email" th:value="${createEmployeeEmail ?: ''}" required 
+                               th:class="${employeeEmailError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}"/>
+                        <p th:if="${employeeEmailError}" class="text-red-500 text-xs mt-1" th:text="${employeeEmailError}"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input type="password" name="password" required 
+                               th:class="${employeePasswordError != null ? 'w-full p-3 rounded-lg border-2 border-red-500 bg-white dark:bg-background-dark' : 'w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark'}"/>
+                        <p th:if="${employeePasswordError}" class="text-red-500 text-xs mt-1" th:text="${employeePasswordError}"></p>
+                    </div>
+                    <div class="md:col-span-3 flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Employee</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Employees</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Username</th>
+                                <th class="p-3 text-left text-sm font-bold">Phone</th>
+                                <th class="p-3 text-left text-sm font-bold">Job</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="employee : ${employees}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${employee.userId}"></td>
+                                <td class="p-3 font-medium" th:text="${employee.username}"></td>
+                                <td class="p-3" th:text="${employee.phoneNumber ?: 'N/A'}"></td>
+                                <td class="p-3" th:text="${employee.job?.job_title ?: 'N/A'}"></td>
+                                <td class="p-3">
+                                    <button onclick="editEmployee(this)" th:data-user-id="${employee.userId}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/employee/delete" method="POST" class="inline" onsubmit="return confirm('Delete this employee?');">
+                                        <input type="hidden" name="userId" th:value="${employee.userId}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(employees)}">
+                                <td colspan="5" class="p-8 text-center text-background-dark/60">No employees found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="rules" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Rule</h2>
+                <form action="/admin/rule/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Position</label>
+                        <select name="position" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select position</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Worker">Worker</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Rule</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Rules</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Position</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="rule : ${rules}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${rule.id}"></td>
+                                <td class="p-3 font-medium" th:text="${rule.position}"></td>
+                                <td class="p-3">
+                                    <button onclick="editRule(this)" th:data-rule-id="${rule.id}" th:data-position="${rule.position}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/rule/delete" method="POST" class="inline" onsubmit="return confirm('Delete this rule?');">
+                                        <input type="hidden" name="ruleId" th:value="${rule.id}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(rules)}">
+                                <td colspan="3" class="p-8 text-center text-background-dark/60">No rules found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </div>
+
+
+            <!-- Add this new section after the All Rules table and before the closing </div> of rules tab -->
+<!-- Assign Rules to Users Section -->
+                <div id="rules" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Rule</h2>
+                <form action="/admin/rule/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Position</label>
+                        <select name="position" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select position</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Worker">Worker</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Rule</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Rules</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Position</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="rule : ${rules}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${rule.id}"></td>
+                                <td class="p-3 font-medium" th:text="${rule.position}"></td>
+                                <td class="p-3">
+                                    <button onclick="editRule(this)" th:data-rule-id="${rule.id}" th:data-position="${rule.position}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/rule/delete" method="POST" class="inline" onsubmit="return confirm('Delete this rule?');">
+                                        <input type="hidden" name="ruleId" th:value="${rule.id}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(rules)}">
+                                <td colspan="3" class="p-8 text-center text-background-dark/60">No rules found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Assign Rules to Users Section -->
+            <!-- Rules Section -->
+<div class="bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg p-6 shadow-lg mb-6">
+    <h2 class="text-2xl font-bold mb-4">All Rules</h2>
+
+    <table class="w-full">
+        <thead class="bg-primary/20">
+            <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Position</th>
+                <th class="p-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="rule : ${rules}">
+                <td class="p-3" th:text="${rule.id}"></td>
+                <td class="p-3" th:text="${rule.position}"></td>
+                <td class="p-3">
+                    <form action="/admin/rule/delete" method="post">
+                        <input type="hidden" name="ruleId" th:value="${rule.id}">
+                        <button class="bg-red-500 text-white px-3 py-1 rounded">Delete</button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(rules)}">
+                <td colspan="3" class="text-center p-6">No rules found</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<!-- Assign Rules To Users -->
+<div class="bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg p-6 shadow-lg">
+    <h2 class="text-2xl font-bold mb-4">Assign Rules To Users</h2>
+
+    <table class="w-full">
+        <thead class="bg-primary/20">
+            <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Username</th>
+                <th class="p-3">Phone</th>
+                <th class="p-3">Job</th>
+                <th class="p-3">Current Rule</th>
+                <th class="p-3">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td class="p-3" th:text="${user.userId}"></td>
+                <td class="p-3" th:text="${user.username}"></td>
+                <td class="p-3" th:text="${user.phoneNumber != null ? user.phoneNumber : 'N/A'}"></td>
+                <td class="p-3" th:text="${user.job != null ? user.job.job_title : 'N/A'}"></td>
+
+                <td class="p-3">
+                    <span th:if="${user.rule != null}"
+                          class="px-3 py-1 rounded bg-green-100 text-green-800">
+                        <span th:text="${user.rule.position}"></span>
+                    </span>
+
+                    <span th:if="${user.rule == null}"
+                          class="px-3 py-1 rounded bg-red-100 text-red-700">
+                        No Rule
+                    </span>
+                </td>
+
+                <td class="p-3">
+                    <form action="/admin/user/assignRule" method="post" class="flex gap-2">
+                        <input type="hidden" name="userId" th:value="${user.userId}">
+
+                        <select name="ruleId" class="border p-2 rounded text-sm">
+                            <option value="">Select Rule</option>
+
+                            <option th:each="rule : ${rules}"
+                                    th:value="${rule.id}"
+                                    th:text="${rule.position}">
+                            </option>
+
+                            <option value="-1" th:if="${user.rule != null}" class="text-red-600">
+                                Remove Rule
+                            </option>
+                        </select>
+
+                        <button type="submit"
+                                class="bg-primary px-3 py-1 rounded text-sm font-bold">
+                            Apply
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(users)}">
+                <td colspan="6" class="text-center p-6">No users found</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+            
+        </div> <!-- This closes the rules tab-content -->
+
+        <div id="departments" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Department</h2>
+                <form action="/admin/department/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Department Title</label>
+                        <input type="text" name="depTitle" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Capacity</label>
+                        <input type="number" name="departmentCapacity" required min="1" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Department</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Departments</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Title</th>
+                                <th class="p-3 text-left text-sm font-bold">Capacity</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="dept : ${departments}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${dept.dep_id}"></td>
+                                <td class="p-3 font-medium" th:text="${dept.dep_title}"></td>
+                                <td class="p-3" th:text="${dept.department_capacity}"></td>
+                                <td class="p-3">
+                                    <button onclick="editDepartment(this)" th:data-dep-id="${dept.dep_id}" th:data-title="${dept.dep_title}" th:data-capacity="${dept.department_capacity}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/department/delete" method="POST" class="inline" onsubmit="return confirm('Delete this department?');">
+                                        <input type="hidden" name="depId" th:value="${dept.dep_id}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(departments)}">
+                                <td colspan="4" class="p-8 text-center text-background-dark/60">No departments found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="jobs" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Job</h2>
+                <form action="/admin/job/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Job Title</label>
+                        <input type="text" name="jobTitle" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Department</label>
+                        <select name="departmentId" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select department</option>
+                            <option th:each="dept : ${departments}" th:value="${dept.dep_id}" th:text="${dept.dep_title}"></option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Job</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Jobs</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Title</th>
+                                <th class="p-3 text-left text-sm font-bold">Department</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="job : ${jobs}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${job.job_id}"></td>
+                                <td class="p-3 font-medium" th:text="${job.job_title}"></td>
+                                <td class="p-3" th:text="${job.dep?.dep_title ?: 'N/A'}"></td>
+                                <td class="p-3">
+                                    <button onclick="editJob(this)" th:data-job-id="${job.job_id}" th:data-title="${job.job_title}" th:data-dep-id="${job.dep?.dep_id ?: ''}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/job/delete" method="POST" class="inline" onsubmit="return confirm('Delete this job?');">
+                                        <input type="hidden" name="jobId" th:value="${job.job_id}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(jobs)}">
+                                <td colspan="4" class="p-8 text-center text-background-dark/60">No jobs found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="courses" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Course</h2>
+                <form action="/admin/course/create" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Course Title</label>
+                        <input type="text" name="courseTitle" required maxlength="100" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Difficulty</label>
+                        <select name="difficultyStatus" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select difficulty</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermidiate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Description</label>
+                        <input type="text" name="courseDescription" required maxlength="100" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Course</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Courses</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Title</th>
+                                <th class="p-3 text-left text-sm font-bold">Difficulty</th>
+                                <th class="p-3 text-left text-sm font-bold">Description</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="course : ${courses}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${course.courseId}"></td>
+                                <td class="p-3 font-medium" th:text="${course.courseTitle}"></td>
+                                <td class="p-3" th:text="${course.difficultyStatus}"></td>
+                                <td class="p-3" th:text="${course.courseDescription}"></td>
+                                <td class="p-3">
+                                    <button onclick="editCourse(this)" th:data-course-id="${course.courseId}" th:data-title="${course.courseTitle}" th:data-difficulty="${course.difficultyStatus}" th:data-description="${course.courseDescription}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/course/delete" method="POST" class="inline" onsubmit="return confirm('Delete this course?');">
+                                        <input type="hidden" name="courseId" th:value="${course.courseId}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(courses)}">
+                                <td colspan="5" class="p-8 text-center text-background-dark/60">No courses found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="courseCategories" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Course Category</h2>
+                <form action="/admin/courseCategory/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Category Major</label>
+                        <select name="categoryMajor" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select category</option>
+                            <option value="Personal_Safety">Personal Safety</option>
+                            <option value="Environment_Safety">Environment Safety</option>
+                            <option value="Machines_Saftey">Machines Safety</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Category</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Course Categories</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Category Major</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="category : ${courseCategories}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${category.categoryId}"></td>
+                                <td class="p-3 font-medium" th:text="${category.categoryMajor}"></td>
+                                <td class="p-3">
+                                    <button onclick="editCourseCategory(this)" th:data-category-id="${category.categoryId}" th:data-major="${category.categoryMajor}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/courseCategory/delete" method="POST" class="inline" onsubmit="return confirm('Delete this category?');">
+                                        <input type="hidden" name="categoryId" th:value="${category.categoryId}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(courseCategories)}">
+                                <td colspan="3" class="p-8 text-center text-background-dark/60">No categories found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="courseModules" class="tab-content">
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Create New Course Module</h2>
+                <form action="/admin/courseModule/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Module Name</label>
+                        <input type="text" name="moduleName" required maxlength="10" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Course</label>
+                        <select name="courseId" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select course</option>
+                            <option th:each="course : ${courses}" th:value="${course.courseId}" th:text="${course.courseTitle}"></option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Create Module</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">All Course Modules</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Module Name</th>
+                                <th class="p-3 text-left text-sm font-bold">Course</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="module : ${courseModules}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${module.moduleId}"></td>
+                                <td class="p-3 font-medium" th:text="${module.moduleName}"></td>
+                                <td class="p-3" th:text="${module.course?.courseTitle ?: 'N/A'}"></td>
+                                <td class="p-3">
+                                    <button onclick="editCourseModule(this)" th:data-module-id="${module.moduleId}" th:data-name="${module.moduleName}" th:data-course-id="${module.course?.courseId ?: ''}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/courseModule/delete" method="POST" class="inline" onsubmit="return confirm('Delete this module?');">
+                                        <input type="hidden" name="moduleId" th:value="${module.moduleId}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(courseModules)}">
+                                <td colspan="4" class="p-8 text-center text-background-dark/60">No modules found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Add Module Video</h2>
+                <form action="/admin/moduleVideo/create" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Video URL / Path</label>
+                        <input type="text" name="videoUrl" placeholder="Video URL or path" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Module</label>
+                        <select name="moduleId" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                            <option value="">Select module</option>
+                            <option th:each="module : ${courseModules}" th:value="${module.moduleId}" th:text="${module.moduleName}"></option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 rounded-lg">Add Video</button>
+                    </div>
+                </form>
+            </div>
+            <div class="bg-background-light dark:bg-background-dark border border-primary/20 dark:border-primary/30 rounded-lg p-6 shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-background-dark dark:text-background-light mb-4">Module Videos</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary/20 dark:bg-primary/30">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-bold">ID</th>
+                                <th class="p-3 text-left text-sm font-bold">Video Path</th>
+                                <th class="p-3 text-left text-sm font-bold">Module</th>
+                                <th class="p-3 text-left text-sm font-bold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="video : ${moduleVideos}" class="border-b border-primary/10">
+                                <td class="p-3" th:text="${video.videoId}"></td>
+                                <td class="p-3 font-medium" th:text="${video.videoPath}"></td>
+                                <td class="p-3" th:text="${video.module?.moduleName ?: 'N/A'}"></td>
+                                <td class="p-3">
+                                    <button onclick="editModuleVideo(this)" th:data-video-id="${video.videoId}" th:data-path="${video.videoPath}" th:data-module-id="${video.module?.moduleId ?: ''}" class="bg-primary text-background-dark font-bold px-3 py-1 rounded mr-2 text-sm">Edit</button>
+                                    <form action="/admin/moduleVideo/delete" method="POST" class="inline" onsubmit="return confirm('Delete this video?');">
+                                        <input type="hidden" name="videoId" th:value="${video.videoId}"/>
+                                        <button type="submit" class="bg-red-500 text-white font-bold px-3 py-1 rounded text-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(moduleVideos)}">
+                                <td colspan="4" class="p-8 text-center text-background-dark/60">No module videos found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="editModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+    <div class="bg-background-light dark:bg-background-dark rounded-lg p-6 w-full max-w-2xl m-4 shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-background-dark dark:text-background-light" id="modalTitle">Edit</h2>
+            <button onclick="closeEditModal()" class="text-background-dark/60 hover:text-background-dark">✕</button>
+        </div>
+        <form id="editForm" method="POST" class="space-y-4">
+            <div id="editFormContent"></div>
+            <div class="flex gap-4 mt-6">
+                <button type="submit" class="flex-1 bg-primary text-background-dark font-bold py-3 rounded-lg">Update</button>
+                <button type="button" onclick="closeEditModal()" class="flex-1 bg-background-dark/20 text-background-dark font-bold py-3 rounded-lg">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+// Function to show tab and update URL fragment
+function showTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+    const target = document.getElementById(tabName);
+    if (target) {
+        target.classList.add('active');
+    }
+    // Highlight the clicked button (when called from onclick)
+    if (event && event.currentTarget && event.currentTarget.classList) {
+        event.currentTarget.classList.add('active');
+    } else {
+        // Fallback: highlight button by matching onclick
+        const btn = document.querySelector(`button[onclick*="showTab('${tabName}')"]`);
+        if (btn) {
+            btn.classList.add('active');
+        }
+    }
+    
+    // Update URL fragment without reloading
+    if (history && history.replaceState) {
+        history.replaceState(null, null, '#' + tabName);
+    }
+}
+
+// Function to restore tab from URL fragment or server-provided activeTab on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const validTabs = ['managers', 'employees', 'rules', 'departments', 'jobs', 'courses', 'courseCategories', 'courseModules'];
+    
+    const hash = window.location.hash.substring(1);
+    let targetTab = null;
+    
+    if (hash && validTabs.includes(hash)) {
+        targetTab = hash;
+    } else {
+        const root = document.querySelector('[data-active-tab]');
+        const serverTab = root ? root.getAttribute('data-active-tab') : null;
+        if (serverTab && validTabs.includes(serverTab)) {
+            targetTab = serverTab;
+        }
+    }
+    
+    if (!targetTab) {
+        targetTab = 'managers';
+    }
+    
+    // Activate the target tab
+    const tabButton = document.querySelector(`button[onclick*="showTab('${targetTab}')"]`);
+    if (tabButton) {
+        tabButton.click();
+    } else {
+        showTab(targetTab);
+    }
+    
+    // Ensure there is an active tab-content before adding hidden inputs
+    let activeContent = document.querySelector('.tab-content.active');
+    if (!activeContent) {
+        const fallback = document.getElementById(targetTab);
+        if (fallback) {
+            fallback.classList.add('active');
+            activeContent = fallback;
+        }
+    }
+    
+    // Add hidden input to all forms to preserve current tab
+    document.querySelectorAll('form').forEach(form => {
+        if (!form.querySelector('input[name="activeTab"]') && activeContent) {
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'activeTab';
+            hiddenInput.value = activeContent.id;
+            form.appendChild(hiddenInput);
+        }
+    });
+});
+
+// Update all forms to include active tab
+document.addEventListener('submit', function(e) {
+    if (e.target.tagName === 'FORM') {
+        const form = e.target;
+        const activeTab = document.querySelector('.tab-content.active').id;
+        
+        // Update or add hidden input for active tab
+        let hiddenInput = form.querySelector('input[name="activeTab"]');
+        if (!hiddenInput) {
+            hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'activeTab';
+            form.appendChild(hiddenInput);
+        }
+        hiddenInput.value = activeTab;
+    }
+});
+
+// Existing functions (keep these as they are)
+function editManager(btn) {
+    const userId = btn.getAttribute('data-user-id');
+    fetch('/manager/user/' + userId)
+        .then(r => r.json())
+        .then(data => {
+            if (data) {
+                document.getElementById('modalTitle').textContent = 'Edit Manager';
+                document.getElementById('editForm').action = '/admin/manager/update';
+                document.getElementById('editFormContent').innerHTML = `
+                    <input type="hidden" name="userId" value="${data.userId}"/>
+                    <input type="hidden" name="activeTab" value="managers"/>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium mb-2">Username</label><input type="text" name="username" value="${data.username}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Phone</label><input type="tel" name="phoneNumber" value="${data.phoneNumber || ''}" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Job ID</label><input type="number" name="jobId" value="${data.jobId}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Rule ID</label><input type="number" name="ruleId" value="1" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Email</label><input type="email" name="email" value="${data.email}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Password (optional)</label><input type="password" name="password" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                    </div>
+                `;
+                document.getElementById('editModal').classList.remove('hidden');
+            }
+        });
+}
+
+function editEmployee(btn) {
+    const userId = btn.getAttribute('data-user-id');
+    fetch('/manager/user/' + userId)
+        .then(r => r.json())
+        .then(data => {
+            if (data) {
+                document.getElementById('modalTitle').textContent = 'Edit Employee';
+                document.getElementById('editForm').action = '/admin/employee/update';
+                document.getElementById('editFormContent').innerHTML = `
+                    <input type="hidden" name="userId" value="${data.userId}"/>
+                    <input type="hidden" name="activeTab" value="employees"/>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium mb-2">Username</label><input type="text" name="username" value="${data.username}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Phone</label><input type="tel" name="phoneNumber" value="${data.phoneNumber || ''}" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Job ID</label><input type="number" name="jobId" value="${data.jobId}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Rule ID</label><input type="number" name="ruleId" value="2" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Email</label><input type="email" name="email" value="${data.email}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                        <div><label class="block text-sm font-medium mb-2">Password (optional)</label><input type="password" name="password" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+                    </div>
+                `;
+                document.getElementById('editModal').classList.remove('hidden');
+            }
+        });
+}
+
+function editRule(btn) {
+    const ruleId = btn.getAttribute('data-rule-id');
+    const position = btn.getAttribute('data-position');
+    document.getElementById('modalTitle').textContent = 'Edit Rule';
+    document.getElementById('editForm').action = '/admin/rule/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="ruleId" value="${ruleId}"/>
+        <input type="hidden" name="activeTab" value="rules"/>
+        <div><label class="block text-sm font-medium mb-2">Position</label>
+        <select name="position" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+            <option value="Admin" ${position === 'Admin' ? 'selected' : ''}>Admin</option>
+            <option value="Manager" ${position === 'Manager' ? 'selected' : ''}>Manager</option>
+            <option value="Worker" ${position === 'Worker' ? 'selected' : ''}>Worker</option>
+        </select></div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function editDepartment(btn) {
+    const depId = btn.getAttribute('data-dep-id');
+    const title = btn.getAttribute('data-title');
+    const capacity = btn.getAttribute('data-capacity');
+    document.getElementById('modalTitle').textContent = 'Edit Department';
+    document.getElementById('editForm').action = '/admin/department/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="depId" value="${depId}"/>
+        <input type="hidden" name="activeTab" value="departments"/>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block text-sm font-medium mb-2">Title</label><input type="text" name="depTitle" value="${title}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+            <div><label class="block text-sm font-medium mb-2">Capacity</label><input type="number" name="departmentCapacity" value="${capacity}" required min="1" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+        </div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function editJob(btn) {
+    const jobId = btn.getAttribute('data-job-id');
+    const title = btn.getAttribute('data-title');
+    const depId = btn.getAttribute('data-dep-id');
+    document.getElementById('modalTitle').textContent = 'Edit Job';
+    document.getElementById('editForm').action = '/admin/job/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="jobId" value="${jobId}"/>
+        <input type="hidden" name="activeTab" value="jobs"/>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block text-sm font-medium mb-2">Job Title</label><input type="text" name="jobTitle" value="${title}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+            <div><label class="block text-sm font-medium mb-2">Department ID</label><input type="number" name="departmentId" value="${depId}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+        </div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function editCourse(btn) {
+    const courseId = btn.getAttribute('data-course-id');
+    const title = btn.getAttribute('data-title');
+    const difficulty = btn.getAttribute('data-difficulty');
+    const description = btn.getAttribute('data-description');
+    document.getElementById('modalTitle').textContent = 'Edit Course';
+    document.getElementById('editForm').action = '/admin/course/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="courseId" value="${courseId}"/>
+        <input type="hidden" name="activeTab" value="courses"/>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block text-sm font-medium mb-2">Title</label><input type="text" name="courseTitle" value="${title}" required maxlength="100" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+            <div><label class="block text-sm font-medium mb-2">Difficulty</label>
+            <select name="difficultyStatus" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+                <option value="Beginner" ${difficulty === 'Beginner' ? 'selected' : ''}>Beginner</option>
+                <option value="Intermidiate" ${difficulty === 'Intermidiate' ? 'selected' : ''}>Intermediate</option>
+                <option value="Advanced" ${difficulty === 'Advanced' ? 'selected' : ''}>Advanced</option>
+            </select></div>
+            <div class="md:col-span-2"><label class="block text-sm font-medium mb-2">Description</label><input type="text" name="courseDescription" value="${description}" required maxlength="100" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+        </div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function editCourseCategory(btn) {
+    const categoryId = btn.getAttribute('data-category-id');
+    const major = btn.getAttribute('data-major');
+    document.getElementById('modalTitle').textContent = 'Edit Course Category';
+    document.getElementById('editForm').action = '/admin/courseCategory/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="categoryId" value="${categoryId}"/>
+        <input type="hidden" name="activeTab" value="courseCategories"/>
+        <div><label class="block text-sm font-medium mb-2">Category Major</label>
+        <select name="categoryMajor" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark">
+            <option value="Personal_Safety" ${major === 'Personal_Safety' ? 'selected' : ''}>Personal Safety</option>
+            <option value="Environment_Safety" ${major === 'Environment_Safety' ? 'selected' : ''}>Environment Safety</option>
+            <option value="Machines_Saftey" ${major === 'Machines_Saftey' ? 'selected' : ''}>Machines Safety</option>
+        </select></div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function editCourseModule(btn) {
+    const moduleId = btn.getAttribute('data-module-id');
+    const name = btn.getAttribute('data-name');
+    const courseId = btn.getAttribute('data-course-id');
+    document.getElementById('modalTitle').textContent = 'Edit Course Module';
+    document.getElementById('editForm').action = '/admin/courseModule/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="moduleId" value="${moduleId}"/>
+        <input type="hidden" name="activeTab" value="courseModules"/>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block text-sm font-medium mb-2">Module Name</label><input type="text" name="moduleName" value="${name}" required maxlength="10" class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+            <div><label class="block text-sm font-medium mb-2">Course ID</label><input type="number" name="courseId" value="${courseId}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+        </div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function editModuleVideo(btn) {
+    const videoId = btn.getAttribute('data-video-id');
+    const path = btn.getAttribute('data-path');
+    const moduleId = btn.getAttribute('data-module-id');
+    document.getElementById('modalTitle').textContent = 'Edit Module Video';
+    document.getElementById('editForm').action = '/admin/moduleVideo/update';
+    document.getElementById('editFormContent').innerHTML = `
+        <input type="hidden" name="videoId" value="${videoId}"/>
+        <input type="hidden" name="activeTab" value="courseModules"/>
+        <div class="grid grid-cols-2 gap-4">
+            <div><label class="block text-sm font-medium mb-2">Video URL</label><input type="text" name="videoUrl" value="${path}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+            <div><label class="block text-sm font-medium mb-2">Module ID</label><input type="number" name="moduleId" value="${moduleId}" required class="w-full p-3 rounded-lg border border-primary/20 bg-white dark:bg-background-dark"/></div>
+        </div>
+    `;
+    document.getElementById('editModal').classList.remove('hidden');
+}
+
+function closeEditModal() {
+    document.getElementById('editModal').classList.add('hidden');
+}
+
+document.getElementById('editModal')?.addEventListener('click', function(e) {
+    if (e.target === this) closeEditModal();
+});
+</script>
+
+</body>
+</html>
+

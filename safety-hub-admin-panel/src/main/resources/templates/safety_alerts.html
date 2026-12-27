@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Safety Alerts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0f66bd",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200">
+<div class="relative min-h-screen">
+<header class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">health_and_safety</span>
+</div>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Safety Hub </h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary" href="/index">Home</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary" href="#">Reports</a>
+<a class="text-sm font-medium text-primary dark:text-primary font-semibold" href="/safety_alerts">Alerts</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary" href="/training">Training</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary" href="#">Resources</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="relative rounded-full p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6FnU8yRjLCtfj_n2MrUtKes9UTTElw5snd6l2K40sL5W4Xr8A8jSBvOpiJrOhmrFGWuyv8PNo18sEFu2mMHwSiwRD-wLKa2qUOgk8xWE907fDdCKgrqvXy0NnzcikMNuXme3kaxq8RN-Qe66TKWhwFsx2TuP8_TJNPBPHokwzLRrqmQGJIxZVGOq8_EpRR4cJKYIflOsnuSO8VD2u-N20AtAJOTe1Fs220ie3ipFQyTcOa9ta2G1Wu5klMUwRc_nCsWDL9Q9lASI");'></div>
+</div>
+</div>
+</div>
+</header>
+<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white">Safety Alerts</h2>
+<div class="hidden md:flex items-center gap-2 p-1 rounded-lg bg-slate-200 dark:bg-slate-800">
+<button class="px-3 py-1.5 rounded-md text-sm font-medium bg-white dark:bg-slate-700 text-slate-800 dark:text-white">Active</button>
+<button class="px-3 py-1.5 rounded-md text-sm font-medium text-slate-500 dark:text-slate-400">Acknowledged</button>
+</div>
+</div>
+<div class="grid gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-lg shadow-md p-12 text-center">
+<div class="flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-slate-400 dark:text-slate-600 mb-4">notifications_off</span>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">No Safety Alerts</h3>
+<p class="text-slate-600 dark:text-slate-300">There are currently no active safety alerts. All systems are operating normally.</p>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-8 right-8">
+<button class="bg-primary text-white rounded-full p-4 shadow-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-background-light dark:focus:ring-offset-background-dark transition-transform hover:scale-105">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<div class="fixed inset-0 bg-black/50 z-30 hidden items-center justify-center" id="alert-details">
+<div class="bg-background-light dark:bg-background-dark rounded-xl shadow-2xl w-full max-w-2xl m-4 transform transition-all duration-300 scale-95 opacity-0">
+<div class="p-6">
+<div class="flex items-start justify-between">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Water Leakage on 2nd Floor</h2>
+<button class="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="mt-4">
+<div class="aspect-video bg-slate-200 dark:bg-slate-800 rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-6xl text-slate-400 dark:text-slate-600">image</span>
+</div>
+<div class="space-y-4">
+<p class="text-slate-600 dark:text-slate-300">Detailed description of the issue: A minor leak has been identified originating from the plumbing access panel in the men's restroom on the second floor. The area is currently cordoned off, but the water is slowly spreading, creating a significant slip and fall hazard in the main corridor. Maintenance has been notified.</p>
+<div class="flex items-center gap-4">
+<span class="font-semibold text-slate-800 dark:text-slate-200">Severity:</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 dark:bg-yellow-900/50 text-yellow-800 dark:text-yellow-300">Medium</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-semibold text-slate-800 dark:text-slate-200">Responsible Team:</span>
+<span class="text-slate-600 dark:text-slate-300">Facilities Maintenance</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-semibold text-slate-800 dark:text-slate-200">Contact Person:</span>
+<span class="text-slate-600 dark:text-slate-300">John Doe (ext. 123)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-900/50 px-6 py-4 rounded-b-xl flex justify-end">
+<button class="bg-primary text-white px-6 py-2.5 rounded-md font-semibold hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-background-light dark:focus:ring-offset-background-dark">
+                    Mark as Acknowledged
+                </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    const alertCards = document.querySelectorAll('.grid > div');
+    const detailsView = document.getElementById('alert-details');
+    const detailsContent = detailsView.querySelector('div');
+    const closeButton = detailsView.querySelector('button[class*="close"]');
+    function showDetails() {
+        detailsView.classList.remove('hidden');
+        detailsView.classList.add('flex');
+        setTimeout(() => {
+            detailsContent.classList.remove('scale-95', 'opacity-0');
+        }, 10);
+    }
+    function hideDetails() {
+        detailsContent.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            detailsView.classList.add('hidden');
+            detailsView.classList.remove('flex');
+        }, 300);
+    }
+    alertCards.forEach(card => card.addEventListener('click', showDetails));
+    closeButton.addEventListener('click', hideDetails);
+    detailsView.addEventListener('click', (e) => {
+        if (e.target === detailsView) {
+            hideDetails();
+        }
+    });
+  </script>
+</body></html>

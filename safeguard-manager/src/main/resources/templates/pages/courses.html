@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:attr="data-theme=${theme}, dir=${lang == 'ar' ? 'rtl' : 'ltr'}">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title th:text="${lang=='ar'}?'الدورات — سيف جارد':'Courses — SafeGuard'">Courses</title>
+<link rel="icon" href="data:,"/><link rel="stylesheet" th:href="@{/css/main.css}"/></head>
+<body>
+<canvas id="safety-canvas"></canvas>
+<div class="shell">
+  <th:block th:replace="~{fragments/sidebar :: sidebar}"/>
+  <div class="main">
+    <th:block th:replace="~{fragments/topbar :: topbar}"/>
+    <div class="page-body">
+      <div class="coming-soon">
+        <div class="cs-icon">📚</div>
+        <h2 th:text="${lang=='ar'}?'الدورات التدريبية':'Training Courses'"></h2>
+        <p th:text="${lang=='ar'}?'هذه الصفحة قيد التطوير وستكون متاحة قريباً.':'This page is under development and will be available soon.'"></p>
+        <a th:href="@{/(lang=${lang},theme=${theme})}" class="btn btn-primary btn-lg"
+           th:text="${lang=='ar'}?'← العودة للوحة التحكم':'← Back to Dashboard'"></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body></html>

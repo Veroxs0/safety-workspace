@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Workspace — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo" data-speak="دي لوحة تحكم مدير النظام، من هنا تقدر تتحكم في كل حاجة في الموقع">
+      <div class="logo-icon"><i class="ph-fill ph-shield-check"></i></div>
+      <div class="logo-text">
+        Safety Workspace
+        <span>Admin Panel</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Overview</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard" data-speak="دي الصفحة الرئيسية، بتوريك ملخص وأرقام سريعة عن النظام كله">
+          <span class="nav-icon"><i class="ph ph-squares-four"></i></span> Dashboard
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">People</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="users" data-speak="صفحة المستخدمين، عشان تشوف وتدير كل الموظفين اللي بيستخدموا النظام">
+          <span class="nav-icon"><i class="ph ph-users"></i></span> Users
+        </div>
+        <div class="nav-item" data-page="managers" data-speak="صفحة المديرين، من هنا بتتحكم في حسابات الإدارة والصلاحيات بتاعتهم">
+          <span class="nav-icon"><i class="ph ph-user-tie"></i></span> Managers
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Organization</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="departments" data-speak="صفحة الأقسام، لترتيب وتنظيم أقسام الشركة المختلفة">
+          <span class="nav-icon"><i class="ph ph-buildings"></i></span> Departments
+        </div>
+        <div class="nav-item" data-page="jobs" data-speak="صفحة الوظائف، لإضافة وتعديل المسميات الوظيفية للموظفين">
+          <span class="nav-icon"><i class="ph ph-briefcase"></i></span> Jobs
+        </div>
+        <div class="nav-item" data-page="roles" data-speak="صفحة الأدوار، عشان تحدد كل موظف يقدر يعمل إيه وما يعملش إيه في النظام">
+          <span class="nav-icon"><i class="ph ph-identification-badge"></i></span> Roles
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Learning</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="courses" data-speak="صفحة الدورات التدريبية، عشان ترفع وتدير الكورسات الخاصة بالسلامة">
+          <span class="nav-icon"><i class="ph ph-books"></i></span> Courses
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Insights</div>
+      <nav class="sidebar-nav">
+        <div class="nav-item" data-page="analytics" data-speak="صفحة الإحصائيات، بتعرضلك رسومات بيانية عن أداء الموظفين وإنجازهم للكورسات">
+          <span class="nav-icon"><i class="ph ph-chart-line-up"></i></span> Analytics
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-profile" data-speak="ده ملفك الشخصي كمدير للنظام">
+        <div class="avatar"><i class="ph-fill ph-user"></i></div>
+        <div class="admin-info">
+          <div class="admin-name">Administrator</div>
+          <div class="admin-role">SUPER ADMIN</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left-group">
+      <button class="topbar-btn" id="sidebar-toggle" title="Toggle Sidebar" data-speak="الزرار ده بيقفل أو يفتح القائمة الجانبية اللي على الشمال">
+        <i class="ph ph-list"></i>
+      </button>
+      <div>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-breadcrumb">Admin / <span id="breadcrumb-page">Dashboard</span></div>
+      </div>
+    </div>
+    
+    <div class="topbar-right">
+      <button class="topbar-btn" id="theme-toggle" title="Toggle Light/Dark Mode" data-speak="تغيير شكل الموقع بين الفاتح والغامق عشان يريح عينك">
+        <i class="ph ph-sun" id="theme-icon"></i>
+      </button>
+
+      <button class="topbar-btn" id="speech-toggle" title="تفعيل المساعد الصوتي للشرح" data-speak="دوس هنا عشان تفعل المساعد الصوتي اللي هيقرأ ويشرحلك أي حاجة تعدي عليها بالماوس">
+        <i class="ph ph-speaker-high" id="speech-icon"></i>
+      </button>
+      
+      <div class="dropdown-container">
+        <button class="topbar-btn" id="notif-btn" title="Notifications" data-speak="دي الإشعارات، بتعرفك لو في حاجة جديدة حصلت في النظام">
+          <i class="ph ph-bell"></i>
+          <span class="badge-dot"></span>
+        </button>
+        <div class="dropdown-menu" id="notif-menu">
+          <div class="dropdown-header">Notifications</div>
+          <div class="dropdown-item">
+            <div class="dropdown-icon" style="color:var(--blue)"><i class="ph-fill ph-info"></i></div>
+            <div>
+              <div style="font-size:13px;font-weight:600">New User Registered</div>
+              <div style="font-size:11px;color:var(--text-muted)">2 mins ago</div>
+            </div>
+          </div>
+          <div class="dropdown-item">
+            <div class="dropdown-icon" style="color:var(--green)"><i class="ph-fill ph-check-circle"></i></div>
+            <div>
+              <div style="font-size:13px;font-weight:600">Course Published</div>
+              <div style="font-size:11px;color:var(--text-muted)">1 hour ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="topbar-btn" title="Settings" data-speak="زرار الإعدادات لضبط النظام"><i class="ph ph-gear"></i></button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-squares-four" style="color:var(--accent); margin-right:8px;"></i> Welcome back, Admin <i class="ph-fill ph-hand-waving" style="color:var(--accent); margin-left:6px;"></i></div>
+          <div class="page-subtitle">Here's an overview of your workspace.</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card orange" data-speak="عدد كل المستخدمين المتسجلين على الموقع حاليا">
+          <div class="stat-icon"><i class="ph-fill ph-users"></i></div>
+          <div class="stat-value" id="stat-users">—</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+        <div class="stat-card orange" data-speak="عدد المديرين اللي ليهم صلاحيات في لوحة التحكم">
+          <div class="stat-icon"><i class="ph-fill ph-user-tie"></i></div>
+          <div class="stat-value" id="stat-managers">—</div>
+          <div class="stat-label">Managers</div>
+        </div>
+        <div class="stat-card green" data-speak="عدد الأقسام المختلفة الموجودة في الشركة">
+          <div class="stat-icon"><i class="ph-fill ph-buildings"></i></div>
+          <div class="stat-value" id="stat-depts">—</div>
+          <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat-card blue" data-speak="إجمالي عدد المسميات الوظيفية المسجلة">
+          <div class="stat-icon"><i class="ph-fill ph-briefcase"></i></div>
+          <div class="stat-value" id="stat-jobs">—</div>
+          <div class="stat-label">Jobs</div>
+        </div>
+        <div class="stat-card blue" data-speak="عدد الأدوار والصلاحيات المتاحة في النظام">
+          <div class="stat-icon"><i class="ph-fill ph-identification-badge"></i></div>
+          <div class="stat-value" id="stat-roles">—</div>
+          <div class="stat-label">Roles</div>
+        </div>
+        <div class="stat-card yellow" data-speak="إجمالي عدد الكورسات والدورات التدريبية المتاحة للعمال">
+          <div class="stat-icon"><i class="ph-fill ph-books"></i></div>
+          <div class="stat-value" id="stat-courses">—</div>
+          <div class="stat-label">Courses</div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-title">Quick Navigation</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding:24px;">
+          <button class="btn btn-outline" onclick="showPage('users')" style="justify-content:center;height:65px;font-size:15px;"><i class="ph ph-users"></i> Users</button>
+          <button class="btn btn-outline" onclick="showPage('managers')" style="justify-content:center;height:65px;font-size:15px;"><i class="ph ph-user-tie"></i> Managers</button>
+          <button class="btn btn-outline" onclick="showPage('departments')" style="justify-content:center;height:65px;font-size:15px;"><i class="ph ph-buildings"></i> Departments</button>
+          <button class="btn btn-outline" onclick="showPage('jobs')" style="justify-content:center;height:65px;font-size:15px;"><i class="ph ph-briefcase"></i> Jobs</button>
+          <button class="btn btn-outline" onclick="showPage('roles')" style="justify-content:center;height:65px;font-size:15px;"><i class="ph ph-identification-badge"></i> Roles</button>
+          <button class="btn btn-outline" onclick="showPage('courses')" style="justify-content:center;height:65px;font-size:15px;"><i class="ph ph-books"></i> Courses</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="page" id="page-analytics">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-chart-line-up" style="color:var(--accent); margin-right:8px;"></i> Course Analytics</div>
+          <div class="page-subtitle">Worker productivity & safety course completion rates</div>
+        </div>
+        <button class="btn btn-outline" onclick="refreshAnalytics()"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+      </div>
+
+      <div class="analytics-filters" id="analytics-filters">
+        <div class="filter-group">
+          <label>Department</label>
+          <select id="filter-department" onchange="applyAnalyticsFilter()">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Job</label>
+          <select id="filter-job" onchange="applyAnalyticsFilter()">
+            <option value="">All Jobs</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>View Mode</label>
+          <select id="filter-view" onchange="applyAnalyticsFilter()">
+            <option value="productivity">Productivity per Worker</option>
+            <option value="completion">Course Completion Rate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-card analytics-card-lg">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title">
+              <span class="card-icon"><i class="ph-fill ph-chart-polar"></i></span>
+              <span id="radar-title">Worker Productivity Radar</span>
+            </div>
+            <div class="analytics-badge" id="radar-badge">LIVE</div>
+          </div>
+          <div class="radar-wrap">
+            <canvas id="radarCanvas" width="400" height="400"></canvas>
+          </div>
+          <div class="radar-legend" id="radar-legend"></div>
+        </div>
+
+        <div class="analytics-right-col">
+          <div class="analytics-card">
+            <div class="analytics-card-header">
+              <div class="analytics-card-title">
+                <span class="card-icon"><i class="ph-fill ph-target"></i></span>
+                Completion Breakdown
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donutCanvas" width="200" height="200"></canvas>
+              <div class="donut-center">
+                <div class="donut-pct" id="donut-pct">0%</div>
+                <div class="donut-label">Complete</div>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-card-header">
+              <div class="analytics-card-title"><span class="card-icon"><i class="ph-fill ph-chart-bar"></i></span> Summary</div>
+            </div>
+            <div class="summary-stats" id="summary-stats">
+              <div class="summary-row">
+                <span class="summary-label">Workers Tracked</span>
+                <span class="summary-val" id="sum-workers">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Courses Available</span>
+                <span class="summary-val" id="sum-courses">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Fully Completed</span>
+                <span class="summary-val green" id="sum-complete">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">In Progress</span>
+                <span class="summary-val yellow" id="sum-progress">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Not Started</span>
+                <span class="summary-val muted" id="sum-notstarted">—</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Avg. Completion</span>
+                <span class="summary-val" id="sum-avg">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper" style="margin-top:24px;">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">Worker Breakdown</div>
+            <div class="table-count" id="analytics-worker-count">0</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 0)">Worker <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 1)">Department <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 2)">Job <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 3)">Courses Done <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 4)">In Progress <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 5)">Not Started <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('analytics-tbody', 6)">Productivity <i class="ph ph-caret-up-down"></i></th>
+          </tr></thead>
+          <tbody id="analytics-tbody">
+            <tr><td colspan="7"><div class="empty-state"><div class="loading-spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-users">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-users" style="color:var(--accent); margin-right:8px;"></i> Users</div>
+          <div class="page-subtitle">Manage all workspace users</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddUser()" data-speak="دوس هنا عشان تضيف مستخدم أو موظف جديد للنظام"><i class="ph ph-plus"></i> Add User</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Users</div>
+            <div class="table-count" id="users-count">0</div>
+          </div>
+          <div class="search-box">
+            <span><i class="ph ph-magnifying-glass"></i></span>
+            <input type="text" placeholder="Search users..." oninput="filterTable('users-search','users-tbody')" id="users-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('users-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('users-tbody', 1)">Name <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('users-tbody', 2)">Email <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('users-tbody', 3)">Job <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('users-tbody', 4)">Role <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('users-tbody', 5)">Status <i class="ph ph-caret-up-down"></i></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="users-tbody"><tr><td colspan="7"><div class="empty-state"><div class="loading-spinner"></div></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-managers">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-user-tie" style="color:var(--accent); margin-right:8px;"></i> Managers</div>
+          <div class="page-subtitle">Manage workspace managers</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddManager()" data-speak="دوس هنا عشان تضيف مدير جديد للإدارة"><i class="ph ph-plus"></i> Add Manager</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Managers</div>
+            <div class="table-count" id="managers-count">0</div>
+          </div>
+          <div class="search-box">
+            <span><i class="ph ph-magnifying-glass"></i></span>
+            <input type="text" placeholder="Search managers..." oninput="filterTable('managers-search','managers-tbody')" id="managers-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('managers-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('managers-tbody', 1)">Name <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('managers-tbody', 2)">Email <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('managers-tbody', 3)">Job <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('managers-tbody', 4)">Status <i class="ph ph-caret-up-down"></i></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="managers-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-departments">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-buildings" style="color:var(--accent); margin-right:8px;"></i> Departments</div>
+          <div class="page-subtitle">Deleting a department nullifies the department on all its jobs</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddDept()" data-speak="دوس هنا عشان تضيف قسم جديد للشركة"><i class="ph ph-plus"></i> Add Department</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Departments</div>
+            <div class="table-count" id="departments-count">0</div>
+          </div>
+          <div class="search-box">
+            <span><i class="ph ph-magnifying-glass"></i></span>
+            <input type="text" placeholder="Search..." oninput="filterTable('departments-search','departments-tbody')" id="departments-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('departments-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('departments-tbody', 1)">Name <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('departments-tbody', 2)">Description <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('departments-tbody', 3)">Jobs <i class="ph ph-caret-up-down"></i></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="departments-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-jobs">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-briefcase" style="color:var(--accent); margin-right:8px;"></i> Jobs</div>
+          <div class="page-subtitle">Deleting a job nullifies the job assignment on all its users</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddJob()" data-speak="دوس هنا عشان تضيف مسمى وظيفي جديد"><i class="ph ph-plus"></i> Add Job</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Jobs</div>
+            <div class="table-count" id="jobs-count">0</div>
+          </div>
+          <div class="search-box">
+            <span><i class="ph ph-magnifying-glass"></i></span>
+            <input type="text" placeholder="Search jobs..." oninput="filterTable('jobs-search','jobs-tbody')" id="jobs-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('jobs-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('jobs-tbody', 1)">Title <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('jobs-tbody', 2)">Department <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('jobs-tbody', 3)">Description <i class="ph ph-caret-up-down"></i></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-roles">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-identification-badge" style="color:var(--accent); margin-right:8px;"></i> Roles</div>
+          <div class="page-subtitle">Deleting a role nullifies the role assignment on all its users</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddRole()"><i class="ph ph-plus"></i> Add Role</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Roles</div>
+            <div class="table-count" id="roles-count">0</div>
+          </div>
+          <div class="search-box">
+            <span><i class="ph ph-magnifying-glass"></i></span>
+            <input type="text" placeholder="Search roles..." oninput="filterTable('roles-search','roles-tbody')" id="roles-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('roles-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('roles-tbody', 1)">Name <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('roles-tbody', 2)">Description <i class="ph ph-caret-up-down"></i></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="roles-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-courses">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-books" style="color:var(--accent); margin-right:8px;"></i> Courses</div>
+          <div class="page-subtitle">Manage safety training courses</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddCourse()" data-speak="دوس هنا عشان ترفع كورس تدريبي جديد"><i class="ph ph-plus"></i> Add Course</button>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">All Courses</div>
+            <div class="table-count" id="courses-count">0</div>
+          </div>
+          <div class="search-box">
+            <span><i class="ph ph-magnifying-glass"></i></span>
+            <input type="text" placeholder="Search courses..." oninput="filterTable('courses-search','courses-tbody')" id="courses-search" />
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('courses-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('courses-tbody', 1)">Title <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('courses-tbody', 2)">Category <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('courses-tbody', 3)">Level <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('courses-tbody', 4)">Status <i class="ph ph-caret-up-down"></i></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="courses-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="page-modules">
+      <div class="page-header">
+        <div>
+          <div class="page-title"><i class="ph-fill ph-film-strip" style="color:var(--accent); margin-right:8px;"></i> Course Modules</div>
+          <div class="page-subtitle">Course: <strong id="modules-course-name"></strong></div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" onclick="showPage('courses')" data-speak="الرجوع لصفحة الكورسات السابقة"><i class="ph ph-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" onclick="openAddModule()" data-speak="دوس هنا عشان تضيف فيديو أو ملف جديد جوه الكورس"><i class="ph ph-plus"></i> Add Module</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-header">
+          <div class="table-header-left">
+            <div class="table-title">Modules</div>
+            <div class="table-count" id="modules-count">0</div>
+          </div>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable" onclick="sortTable('modules-tbody', 0)">ID <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('modules-tbody', 1)">Order <i class="ph ph-caret-up-down"></i></th>
+            <th class="sortable" onclick="sortTable('modules-tbody', 2)">Title <i class="ph ph-caret-up-down"></i></th>
+            <th>Video</th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="modules-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="modal-overlay" id="user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="user-modal-title">Add User</div>
+      <button class="modal-close" onclick="closeModal('user-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="user-form" onsubmit="return false;">
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="user-firstName" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="user-lastName" placeholder="Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="user-email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="user-phone" placeholder="+1 234 567 890" />
+          </div>
+          <div class="form-group">
+            <label>Job</label>
+            <select id="user-jobId"><option value="">— No Job —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="user-roleId"><option value="">— No Role —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="user-status">
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="SUSPENDED">Suspended</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('user-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveUser()">Save User</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="manager-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="manager-modal-title">Add Manager</div>
+      <button class="modal-close" onclick="closeModal('manager-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="manager-form" onsubmit="return false;">
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="manager-firstName" placeholder="Jane" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="manager-lastName" placeholder="Smith" required />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="manager-email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="manager-phone" placeholder="+1 234 567 890" />
+          </div>
+          <div class="form-group">
+            <label>Job</label>
+            <select id="manager-jobId"><option value="">— No Job —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="manager-roleId"><option value="">— No Role —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="manager-status">
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="SUSPENDED">Suspended</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('manager-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveManager()">Save Manager</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="dept-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="dept-modal-title">Add Department</div>
+      <button class="modal-close" onclick="closeModal('dept-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="dept-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Department Name *</label>
+            <input type="text" id="dept-name" placeholder="e.g. Engineering" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="dept-description" placeholder="Brief description..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('dept-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDept()">Save Department</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="job-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="job-modal-title">Add Job</div>
+      <button class="modal-close" onclick="closeModal('job-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="job-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Job Title *</label>
+            <input type="text" id="job-title" placeholder="e.g. Safety Engineer" required />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select id="job-departmentId"><option value="">— No Department —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="job-description" placeholder="Job description..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('job-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveJob()">Save Job</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="role-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="role-modal-title">Add Role</div>
+      <button class="modal-close" onclick="closeModal('role-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="role-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Role Name *</label>
+            <input type="text" id="role-name" placeholder="e.g. Safety Inspector" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="role-description" placeholder="Role description..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('role-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveRole()">Save Role</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="course-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="course-modal-title">Add Course</div>
+      <button class="modal-close" onclick="closeModal('course-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="course-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Course Title *</label>
+            <input type="text" id="course-title" placeholder="e.g. Fire Safety Fundamentals" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="course-description" placeholder="Course description..."></textarea>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label>Category</label>
+              <input type="text" id="course-category" placeholder="e.g. Fire Safety" />
+            </div>
+            <div class="form-group">
+              <label>Level</label>
+              <select id="course-level">
+                <option value="">— Select Level —</option>
+                <option value="BEGINNER">Beginner</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="course-status">
+              <option value="DRAFT">Draft</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('course-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCourse()">Save Course</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="module-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="module-modal-title">Add Module</div>
+      <button class="modal-close" onclick="closeModal('module-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="module-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Module Title *</label>
+            <input type="text" id="module-title" placeholder="e.g. Introduction to Fire Safety" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="module-description" placeholder="Module description..."></textarea>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label>Order Index</label>
+              <input type="number" id="module-orderIndex" placeholder="1" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Duration (seconds)</label>
+              <input type="number" id="module-durationSeconds" placeholder="e.g. 3600" min="0" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Video Source Type</label>
+            <div class="toggle-group">
+              <div class="toggle-option video-type-btn selected" id="vtype-link" onclick="selectVideoType('link')">
+                <i class="ph ph-link"></i> Video Link
+              </div>
+              <div class="toggle-option video-type-btn" id="vtype-upload" onclick="selectVideoType('upload')">
+                <i class="ph ph-folder-open"></i> Upload Video
+              </div>
+            </div>
+            <input type="hidden" id="module-video-type-value" value="link" />
+          </div>
+
+          <div class="form-group" id="module-video-link-section">
+            <label>Video URL</label>
+            <input type="url" id="module-videoSource" placeholder="https://youtube.com/watch?v=... or direct video URL" />
+            <div class="form-hint">Supports YouTube, Vimeo, direct MP4 links, or any video URL</div>
+          </div>
+
+          <div class="form-group" id="module-video-upload-section" style="display:none;">
+            <label>Upload Video File</label>
+            <div class="file-upload-area">
+              <input type="file" id="module-videoFile" accept="video/*" />
+              <div class="file-upload-icon"><i class="ph ph-film-strip"></i></div>
+              <div class="file-upload-text">Drag & drop a video file or click to browse</div>
+              <div class="file-upload-hint">Supports MP4, AVI, MOV, MKV — Max 500MB</div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('module-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveModule()">Save Module</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal confirm-danger" style="max-width:420px;">
+    <div class="modal-header">
+      <div class="modal-title" style="color:var(--red)"><i class="ph-fill ph-warning-circle" style="margin-right:6px"></i> Confirm Delete</div>
+      <button class="modal-close" onclick="closeModal('confirm-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <p class="confirm-text" id="confirm-message">Are you sure you want to delete this item?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('confirm-modal')">Cancel</button>
+      <button class="btn btn-danger" onclick="executeDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="success-overlay" id="success-overlay">
+  <div class="success-backdrop" onclick="document.getElementById('success-overlay').classList.remove('show')"></div>
+  <div class="success-card">
+    <svg class="success-check" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle class="check-bg" cx="42" cy="42" r="40"/>
+      <circle class="check-circle" cx="42" cy="42" r="40"/>
+      <polyline class="check-mark" points="22,42 36,56 62,28"/>
+    </svg>
+    <div class="success-title">Operation Successful</div>
+    <div class="success-msg" id="success-overlay-msg">Done!</div>
+    <div class="success-progress"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
